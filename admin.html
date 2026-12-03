@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel — Nova Kasa Imobiliária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link rel="stylesheet" href="estilo.css?v=6">
+<style>
+  .campo-mapa { display: grid; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--suave); }
+  #mapa-form { height: 260px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--linha); z-index: 0; }
+  select.situacao.etapa-novo { background: #FFF3E0; color: #D97A06; }
+  select.situacao.etapa-atendendo, select.situacao.etapa-visita { background: #EEF0FB; color: var(--azul); }
+  select.situacao.etapa-perdido { background: #F3F3F3; color: #777; }
+  body { background: #F1EEE8; }
+  .painel { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  .lado { background: var(--azul-escuro); color: #fff; padding: 24px 18px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+  .lado .marca { background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 18px; }
+  .lado button { background: none; border: 0; color: rgba(255,255,255,.75); text-align: left; padding: 11px 14px; border-radius: 10px; cursor: pointer; font-weight: 500; }
+  .lado button.ativo, .lado button:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .lado a { margin-top: auto; color: var(--laranja); font-size: .9rem; }
+  .conteudo { padding: 32px; }
+  .conteudo h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -.02em; }
+  .conteudo > section { padding: 0; display: none; }
+  .conteudo > section.ativa { display: block; }
+  .sub { color: var(--suave); margin: 0 0 24px; }
+  .bloco { background: #fff; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .numeros div { background: #fff; border-radius: 14px; padding: 18px; }
+  .numeros b { display: block; font-size: 1.8rem; color: var(--azul); }
+  .numeros span { color: var(--suave); font-size: .85rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th { text-align: left; color: var(--suave); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; padding: 8px; border-bottom: 1px solid var(--linha); }
+  td { padding: 10px 8px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+  td .mini { width: 64px; height: 48px; border-radius: 8px; overflow: hidden; }
+  td .mini > *, td .mini svg { width: 100%; height: 100%; object-fit: cover; }
+  .acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+  .acoes button { border: 1.5px solid var(--linha); background: #fff; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: .82rem; }
+  .acoes button:hover { border-color: var(--azul); color: var(--azul); }
+  .acoes button.perigo:hover { border-color: #C62828; color: #C62828; }
+  .campos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .campos label { display: grid; gap: 5px; font-size: .8rem; font-weight: 600; color: var(--suave); }
+  .campos .largo { grid-column: span 2; } .campos .todo { grid-column: 1 / -1; }
+  .campos input, .campos select, .campos textarea { border: 1.5px solid var(--linha); border-radius: 10px; padding: 10px 12px; color: var(--texto); background: #fff; font-weight: 400; }
+  .campos textarea { min-height: 90px; resize: vertical; }
+  .grade-gh { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .grade-gh label { display: grid; gap: 5px; font-size: .8rem; font-weight: 600; color: var(--suave); }
+  .grade-gh input { border: 1.5px solid var(--linha); border-radius: 10px; padding: 10px 12px; font: inherit; }
+  #gh-status.ok, #meta-status.ok { color: #2E7D32; font-weight: 600; } #gh-status.erro, #meta-status.erro { color: #C62828; font-weight: 600; }
+  .dica-preco { font-weight: 500; color: #2B3A9A; min-height: 1em; }
+  .escrever { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--suave); }
+  #sugestoes { display: grid; gap: 12px; }
+  .sugestao { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 14px; padding: 16px 18px; border-left: 5px solid #2B3A9A; }
+  .sugestao.urgente { border-left-color: #F7941D; } .sugestao.bom { border-left-color: #1F8A4C; }
+  .sugestao .ic { font-size: 1.6rem; flex: none; }
+  .sugestao div { flex: 1; min-width: 0; } .sugestao b { display: block; color: var(--texto); } .sugestao small { color: var(--suave); }
+  .sugestao button, .sugestao a.botao { flex: none; }
+  .busca-gestao { flex: 1; min-width: 200px; border: 1.5px solid var(--linha); border-radius: 10px; padding: 10px 12px; font: inherit; }
+  .privado { background: #F4F6FF; border: 1.5px dashed #2B3A9A55; border-radius: 12px; padding: 14px; }
+  .privado > b { display: block; margin-bottom: 10px; color: #1B2468; }
+  .etiqueta { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; background: #EEF0FA; color: #1B2468; }
+  .etiqueta.verde { background: #E6F4EA; color: #1F6B3A; } .etiqueta.laranja { background: #FFF1E0; color: #A85A00; } .etiqueta.vermelho { background: #FDE8E8; color: #B42318; }
+  .dia-visitas { margin-bottom: 16px; } .dia-visitas h3 { margin: 0 0 8px; font-size: 1rem; color: #1B2468; }
+  .visita { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+  .visita .hora { font-weight: 800; color: #F7941D; font-size: 1.1rem; min-width: 54px; }
+  .visita div { flex: 1; min-width: 180px; } .visita.feita { opacity: .55; }
+  .combina-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .combina-item .mini { flex: none; } .combina-item div { flex: 1; }
+  .raio-x { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
+  .raio-x .bloco { margin: 0; } .raio-x h3 { margin: 0 0 10px; font-size: 1rem; }
+  .barra-linha { display: grid; grid-template-columns: 110px 1fr 34px; gap: 8px; align-items: center; font-size: .85rem; margin: 6px 0; }
+  .barra-linha i { display: block; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #2B3A9A, #F7941D); }
+  @media (max-width: 700px) { .sugestao { flex-wrap: wrap; } .sugestao button { width: 100%; } }
+  .campos input:focus, .campos select:focus, .campos textarea:focus { outline: none; border-color: var(--azul); }
+  .check { display: flex !important; align-items: center; gap: 8px; grid-template-columns: none !important; }
+  .fotos-lista { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .fotos-lista div { position: relative; }
+  .fotos-lista img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; }
+  .fotos-lista button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #C62828; color: #fff; cursor: pointer; font-size: .8rem; }
+  .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .post-area { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
+  .post-area canvas { width: 100%; border-radius: 12px; box-shadow: var(--sombra); background: #ddd; }
+  .post-area textarea { width: 100%; min-height: 320px; border: 1.5px solid var(--linha); border-radius: 12px; padding: 14px; font: inherit; font-size: .92rem; }
+  .post-area select { width: 100%; border: 1.5px solid var(--linha); border-radius: 10px; padding: 10px; margin-bottom: 12px; }
+  .estado { display: inline-block; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E8F5E9; color: #2E7D32; }
+  .estado.nao { background: #FFF3E0; color: #E65100; }
+  .aviso { background: #FFF8E1; border: 1px solid #FFE082; border-radius: 12px; padding: 12px 16px; font-size: .88rem; margin-bottom: 20px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: .9rem; z-index: 99; animation: sobe .3s; }
+  .numeros { grid-template-columns: repeat(5, 1fr); }
+  .numeros .destaque-fechados { background: var(--azul); }
+  .numeros .destaque-fechados b { color: var(--laranja); }
+  .numeros .destaque-fechados span { color: rgba(255,255,255,.8); }
+  .dica-situacao { background: #EEF0FB; border-radius: 12px; padding: 12px 16px; font-size: .88rem; margin-bottom: 14px; color: var(--azul-escuro); }
+  .filtro-lista { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .filtro-lista button { border: 1.5px solid var(--linha); background: #fff; border-radius: 999px; padding: 7px 16px; cursor: pointer; font-weight: 600; font-size: .85rem; color: var(--suave); }
+  .filtro-lista button.ativo { background: var(--azul); border-color: var(--azul); color: #fff; }
+  td .mini { position: relative; }
+  .linha-fechada .mini > :first-child { filter: grayscale(.9); }
+  .linha-fechada td:nth-child(2) b, .linha-fechada td:nth-child(3) { color: var(--suave); }
+  .carimbo-mini { position: absolute; inset: 0; display: grid; place-items: center; font-size: .5rem; font-weight: 800; color: #fff; background: rgba(211,47,47,.75); text-align: center; line-height: 1.1; padding: 2px; }
+  .st-alugado .carimbo-mini { background: rgba(247,148,29,.85); }
+  .st-fechado .carimbo-mini { background: rgba(31,138,76,.85); }
+  select.situacao { border: 1.5px solid var(--linha); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; background: #E8F5E9; color: #2E7D32; }
+  select.situacao.st-vendido { background: #FDECEA; color: #C62828; border-color: #F5C2BD; }
+  select.situacao.st-alugado { background: #FFF3E0; color: #D97A06; border-color: #FFD8A8; }
+  select.situacao.st-fechado { background: #E3F4EA; color: #1F8A4C; border-color: #B7E0C6; }
+  @media (max-width: 900px) { .painel { grid-template-columns: 1fr; } .lado { position: sticky; top: 0; z-index: 900; height: auto; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding: 10px; scrollbar-width: none; } .lado::-webkit-scrollbar { display: none; } .lado button, .lado a { flex: none; white-space: nowrap; } .lado a { margin: auto 6px; } .lado .marca { display: none; } .campos, .numeros { grid-template-columns: 1fr 1fr; } .post-area { grid-template-columns: 1fr; } .conteudo { padding: 18px; } }
+  @media (max-width: 700px) {
+    .bloco { padding: 12px; }
+    table thead { display: none; }
+    table, tbody { display: block; }
+    tbody tr { display: grid; grid-template-columns: 72px 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--linha); align-items: center; }
+    tbody td { border: 0; padding: 0; }
+    tbody td:nth-child(1) { grid-row: span 3; }
+    tbody td:nth-child(2) { grid-column: 2 / 4; }
+    tbody td:nth-child(3) { font-weight: 700; color: var(--azul); }
+    tbody td:nth-child(4) { text-align: right; color: var(--suave); font-size: .85rem; }
+    tbody td:nth-child(5) { grid-column: 2; }
+    tbody td:nth-child(6) { text-align: right; }
+    tbody td:nth-child(7) { grid-column: 1 / -1; padding-top: 6px; }
+    td .mini { width: 72px; height: 72px; }
+    .numeros div { padding: 12px; } .numeros b { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="painel">
+  <aside class="lado">
+    <div class="marca" id="marca"></div>
+    <button data-aba="hoje" class="ativo">🧠 Hoje</button>
+    <button data-aba="lista">🏠 Imóveis</button>
+    <button data-aba="form">➕ Cadastrar imóvel</button>
+    <button data-aba="clientes">👥 Clientes</button>
+    <button data-aba="agenda">📅 Agenda de visitas</button>
+    <button data-aba="alugueis">🔑 Aluguéis</button>
+    <button data-aba="leads" hidden>💬 Contatos do site</button>
+    <button data-aba="post">📸 Robô de postagem</button>
+    <button data-aba="dados">💾 Salvar e publicar</button>
+    <a href="index.html" target="_blank">Ver o site ↗</a>
+  </aside>
+
+  <main class="conteudo">
+    <!-- Hoje: o painel olha tudo e diz o que fazer -->
+    <section id="aba-hoje" class="ativa">
+      <h1 id="hoje-titulo">Bom dia!</h1>
+      <p class="sub">O painel olhou os imóveis, os contatos e as redes. Isto é o que vale a pena fazer agora.</p>
+      <div class="numeros" id="numeros-hoje"></div>
+      <div id="sugestoes"></div>
+    </section>
+
+    <!-- Lista -->
+    <section id="aba-lista">
+      <h1>Imóveis</h1>
+      <p class="sub">Tudo o que aparece no site e no assistente.</p>
+      <div class="aviso" id="aviso-exemplo" hidden>Estes são imóveis de <b>exemplo</b>. Apague e cadastre os reais, ou use "Salvar e publicar" › "Começar do zero".</div>
+      <div class="numeros" id="numeros"></div>
+      <div class="dica-situacao">💡 Vendeu ou alugou? Mude a <b>Situação</b> do imóvel. Ele sai da vitrine na hora e aparece no site com o carimbo, em "Negócios fechados".</div>
+      <div class="filtro-lista" id="filtro-lista">
+        <button type="button" data-f="ativos" class="ativo">Disponíveis</button>
+        <button type="button" data-f="fechados">Negócios fechados</button>
+        <button type="button" data-f="todos">Todos</button>
+      </div>
+      <div class="bloco"><table><thead><tr><th></th><th>Imóvel</th><th>Valor</th><th>Bairro</th><th>Situação</th><th>Instagram</th><th></th></tr></thead><tbody id="tabela"></tbody></table></div>
+    </section>
+
+    <!-- Formulário -->
+    <section id="aba-form">
+      <h1 id="form-titulo">Cadastrar imóvel</h1>
+      <p class="sub">Preencha e salve. Ele aparece no site e no assistente na hora.</p>
+      <form class="bloco" id="form">
+        <div class="campos">
+          <label class="largo">Título do anúncio<input name="titulo" required placeholder="Ex.: Casa com 3 quartos e quintal"></label>
+          <label>Finalidade<select name="finalidade"><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select></label>
+          <label>Tipo<select name="tipo"></select></label>
+          <label>Valor (R$)<input name="preco" inputmode="numeric" placeholder="Vazio = sob consulta"><small id="dica-preco" class="dica-preco"></small></label>
+          <label>Bairro / região<input name="bairro" required list="lista-bairros"></label>
+          <label>Área (m²)<input name="area" type="number" min="0"></label>
+          <label>Quartos<input name="quartos" type="number" min="0" value="0"></label>
+          <label>Banheiros<input name="banheiros" type="number" min="0" value="0"></label>
+          <label>Vagas<input name="vagas" type="number" min="0" value="0"></label>
+          <label>Situação<select name="status"><option value="disponivel">Disponível</option><option value="vendido">Vendido</option><option value="alugado">Alugado</option><option value="fechado">Negócio fechado</option></select></label>
+          <label class="check"><input type="checkbox" name="destaque"> Destaque no site</label>
+          <label class="todo">Link do vídeo ou tour (YouTube, Instagram, Google Drive) — opcional<input name="video" type="url" placeholder="https://..."></label>
+          <div class="todo escrever"><button type="button" class="botao botao-claro" id="escrever">✨ Escrever o anúncio pra mim</button><span>Preencha tipo, bairro, quartos e o que tiver: o painel monta o título e a descrição. Depois é só ajustar.</span></div>
+          <label class="todo">Descrição<textarea name="descricao" placeholder="O que o imóvel tem de bom, o que fica perto, se aceita financiamento..."></textarea></label>
+          <label class="largo">Rua / avenida<input name="rua" list="lista-ruas" placeholder="Ex.: Rua Rui Barbosa"></label>
+          <label>Número<input name="numero" inputmode="numeric" placeholder="Ex.: 250"></label>
+          <label>&nbsp;<button type="button" class="botao botao-claro" id="achar-endereco">📍 Achar no mapa</button></label>
+          <div class="todo campo-mapa">
+            <span id="mapa-status">Digite a rua e o número: o pino vai sozinho para o endereço. Se precisar, arraste o pino ou toque no mapa para acertar.</span>
+            <div id="mapa-form"></div>
+            <input type="hidden" name="lat"><input type="hidden" name="lng">
+          </div>
+          <div class="todo privado">
+            <b>🔒 Só para a equipe (não aparece no site)</b>
+            <div class="campos">
+              <label class="largo">Proprietário<input id="dono-nome"></label>
+              <label class="largo">WhatsApp do proprietário<input id="dono-tel" inputmode="tel"></label>
+              <label>Comissão (%)<input id="dono-comissao" type="number" min="0" step="0.5" placeholder="6"></label>
+              <label>Exclusividade até<input id="dono-exclusivo" type="date"></label>
+              <label class="largo">Onde estão as chaves<input id="dono-chaves" placeholder="Ex.: na imobiliária, gaveta 3"></label>
+              <label class="todo">Anotações internas<textarea id="dono-obs" placeholder="Aceita proposta? Documentação ok? Aceita permuta?"></textarea></label>
+            </div>
+          </div>
+          <label class="todo">Fotos (a primeira vira a capa)
+            <input type="file" id="fotos" accept="image/*" multiple>
+            <div class="fotos-lista" id="fotos-lista"></div>
+          </label>
+        </div>
+        <datalist id="lista-bairros"></datalist><datalist id="lista-ruas"></datalist>
+        <div class="linha-botoes">
+          <button class="botao botao-laranja" type="submit">Salvar imóvel</button>
+          <button class="botao botao-claro" type="button" id="cancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Clientes (CRM) -->
+    <section id="aba-clientes">
+      <h1>Clientes</h1>
+      <p class="sub">Quem procura imóvel. Guarde o perfil e o painel mostra sozinho os imóveis que combinam, e avisa quando entrar um novo.</p>
+      <div class="numeros" id="funil"></div>
+      <div class="linha-botoes" style="margin:0 0 14px">
+        <button class="botao botao-laranja" id="novo-cliente">➕ Novo cliente</button>
+        <input id="busca-cliente" class="busca-gestao" placeholder="Procurar por nome ou telefone">
+      </div>
+      <form class="bloco" id="form-cliente" hidden>
+        <div class="campos">
+          <label class="largo">Nome<input name="nome" required></label>
+          <label class="largo">WhatsApp<input name="tel" inputmode="tel" placeholder="(34) 9 9999-9999"></label>
+          <label>Quer<select name="quer"><option value="venda">Comprar</option><option value="aluguel">Alugar</option><option value="">Tanto faz</option></select></label>
+          <label>Tipo<select name="tipo"></select></label>
+          <label>Valor até (R$)<input name="max" inputmode="numeric"></label>
+          <label>Quartos (mínimo)<input name="quartos" type="number" min="0" value="0"></label>
+          <label class="largo">Bairros de interesse<input name="bairros" placeholder="Ex.: Centro, Jardim Vitória"></label>
+          <label>Como chegou<select name="origem"><option>Instagram</option><option>WhatsApp</option><option>Indicação</option><option>Site</option><option>Placa</option><option>Portal</option><option>Passou na loja</option><option>Outro</option></select></label>
+          <label>Etapa<select name="etapa"></select></label>
+          <label>Pagamento<select name="pagamento"><option value="">Não sei</option><option>À vista</option><option>Financiamento</option><option>Financiamento + FGTS</option><option>Permuta</option></select></label>
+          <label>Próximo contato<input name="proximo" type="date"></label>
+          <label class="largo">Corretor<input name="corretor" placeholder="Quem atende"></label>
+          <label class="todo">Observações<textarea name="obs" placeholder="O que ele precisa, prazo, o que não gostou..."></textarea></label>
+        </div>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Salvar cliente</button><button class="botao botao-claro" type="button" id="cancelar-cliente">Cancelar</button></div>
+      </form>
+      <div class="filtro-lista" id="filtro-etapa"></div>
+      <div class="bloco"><table><thead><tr><th>Cliente</th><th>Procura</th><th>Etapa</th><th>Próximo contato</th><th>Combina</th><th></th></tr></thead><tbody id="tabela-clientes"></tbody></table></div>
+      <div class="bloco" id="combina-box" hidden></div>
+    </section>
+
+    <!-- Agenda de visitas -->
+    <section id="aba-agenda">
+      <h1>Agenda de visitas</h1>
+      <p class="sub">Marque a visita e mande a confirmação pelo WhatsApp com um toque. O painel lembra no dia, na tela "Hoje".</p>
+      <form class="bloco" id="form-visita">
+        <div class="campos">
+          <label>Dia<input name="dia" type="date" required></label>
+          <label>Hora<input name="hora" type="time" required value="10:00"></label>
+          <label class="largo">Imóvel<select name="imovel" required></select></label>
+          <label class="largo">Cliente<select name="cliente"></select></label>
+          <label class="largo">Corretor<input name="corretor"></label>
+          <label class="todo">Observação<input name="obs" placeholder="Ex.: pegar a chave com o proprietário"></label>
+        </div>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Marcar visita</button></div>
+      </form>
+      <div id="lista-visitas"></div>
+    </section>
+
+    <!-- Aluguéis -->
+    <section id="aba-alugueis">
+      <h1>Aluguéis</h1>
+      <p class="sub">Contratos de locação: vencimento do mês, cobrança, repasse ao proprietário, fim do contrato e reajuste. O painel avisa antes de vencer.</p>
+      <div class="numeros" id="numeros-alugueis"></div>
+      <div class="linha-botoes" style="margin:0 0 14px"><button class="botao botao-laranja" id="novo-contrato">➕ Novo contrato</button></div>
+      <form class="bloco" id="form-contrato" hidden>
+        <div class="campos">
+          <label class="largo">Imóvel<select name="imovel" required></select></label>
+          <label>Aluguel (R$)<input name="valor" inputmode="numeric" required></label>
+          <label>Dia do vencimento<input name="dia" type="number" min="1" max="31" value="10" required></label>
+          <label class="largo">Inquilino<input name="inquilino" required></label>
+          <label class="largo">WhatsApp do inquilino<input name="telInq" inputmode="tel"></label>
+          <label class="largo">Proprietário<input name="dono"></label>
+          <label class="largo">WhatsApp do proprietário<input name="telDono" inputmode="tel"></label>
+          <label>Início<input name="inicio" type="date" required></label>
+          <label>Fim<input name="fim" type="date"></label>
+          <label>Taxa de administração (%)<input name="taxa" type="number" min="0" step="0.5" value="10"></label>
+          <label>Reajuste<select name="indice"><option>IGP-M</option><option>IPCA</option><option>IVAR</option><option>Combinado</option></select></label>
+          <label>Garantia<select name="garantia"><option>Caução</option><option>Fiador</option><option>Seguro-fiança</option><option>Título de capitalização</option><option>Sem garantia</option></select></label>
+        </div>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Salvar contrato</button><button class="botao botao-claro" type="button" id="cancelar-contrato">Cancelar</button></div>
+      </form>
+      <div class="bloco"><table><thead><tr><th>Imóvel / inquilino</th><th>Aluguel</th><th>Este mês</th><th>Repasse</th><th>Contrato</th><th></th></tr></thead><tbody id="tabela-contratos"></tbody></table></div>
+    </section>
+
+    <!-- Contatos (leads) -->
+    <section id="aba-leads">
+      <h1>Contatos recebidos</h1>
+      <p class="sub">Cada vez que alguém clica em "Tenho interesse", "Agendar visita" ou faz a simulação, o contato entra aqui. Acompanhe cada um até fechar.</p>
+      <div class="numeros" id="numeros-leads"></div>
+      <div class="bloco"><table><thead><tr><th>Quando</th><th>Imóvel</th><th>Origem</th><th>Etapa</th><th></th></tr></thead><tbody id="tabela-leads"></tbody></table></div>
+    </section>
+
+    <!-- Robô de postagem -->
+    <section id="aba-post">
+      <h1>Robô de postagem</h1>
+      <p class="sub">Cadastrou ou vendeu? O robô monta sozinho a arte do feed (1080 × 1350) e a legenda com gancho e hashtags. Confira e toque em "Publicar no Instagram".</p>
+      <div class="aviso" id="aviso-robo" hidden></div>
+      <div class="bloco post-area">
+        <div>
+          <select id="post-imovel"></select>
+          <canvas id="arte" width="1080" height="1350"></canvas>
+          <div class="linha-botoes">
+            <button class="botao botao-laranja" id="publicar">📲 Publicar no Instagram</button>
+            <button class="botao botao-claro" id="baixar">Baixar a arte</button>
+            <button class="botao botao-claro" id="proximo">Próximo da fila</button>
+          </div>
+        </div>
+        <div>
+          <textarea id="legenda"></textarea>
+          <div class="linha-botoes">
+            <button class="botao botao-claro" id="copiar">Copiar legenda</button>
+            <button class="botao botao-claro" id="outra">Outro gancho</button>
+            <button class="botao botao-whats" id="marcar">Marcar como postado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dados -->
+    <section id="aba-dados">
+      <h1>Salvar e publicar</h1>
+      <p class="sub">Com o site ligado ao GitHub, tudo o que você cadastra ou muda aqui entra no site sozinho, em até 1 minuto.</p>
+      <div class="bloco" id="bloco-github">
+        <h3 style="margin-top:0">🌐 Site no ar</h3>
+        <p id="gh-status" class="sub" style="margin:0 0 12px">Ainda não ligado. Preencha uma vez só neste aparelho.</p>
+        <div class="grade-gh">
+          <label>Usuário do GitHub<input id="gh-dono" autocomplete="off" placeholder="ex.: novakasaimobiliaria"></label>
+          <label>Nome do site (repositório)<input id="gh-repo" autocomplete="off" placeholder="ex.: site"></label>
+          <label>Chave de publicação<input id="gh-chave" type="password" autocomplete="off" placeholder="cole a chave do GitHub aqui"></label>
+          <label>Senha do escritório<input id="gh-senha" type="password" autocomplete="off" placeholder="a mesma em todos os aparelhos"></label>
+        </div>
+        <div class="linha-botoes">
+          <button class="botao botao-laranja" id="gh-ligar">Ligar o site</button>
+          <button class="botao botao-claro" id="gh-publicar">Publicar agora</button>
+          <button class="botao botao-claro" id="gh-desligar">Desligar este aparelho</button>
+        </div>
+        <p class="sub" style="font-size:.85rem;margin:8px 0 0">A chave fica só neste aparelho. Sem ela, ninguém consegue mudar o site. Clientes, proprietários, visitas e aluguéis vão para o GitHub <b>trancados</b> com a senha do escritório: só quem tem a senha consegue ler, e todos os aparelhos da equipe veem a mesma coisa.</p>
+      </div>
+      <div class="bloco" id="bloco-meta">
+        <h3 style="margin-top:0">📲 Redes no ar (Instagram e Facebook)</h3>
+        <p id="meta-status" class="sub" style="margin:0 0 12px">Ainda não ligado. Com as redes ligadas, o robô posta sozinho quando você cadastra, vende ou aluga.</p>
+        <div class="grade-gh">
+          <label>ID da conta do Instagram<input id="meta-ig" autocomplete="off" inputmode="numeric" placeholder="número da conta profissional"></label>
+          <label>ID da página do Facebook<input id="meta-fb" autocomplete="off" inputmode="numeric" placeholder="opcional"></label>
+          <label>Chave da Meta<input id="meta-chave" type="password" autocomplete="off" placeholder="cole a chave da página aqui"></label>
+        </div>
+        <label class="check" style="margin-top:10px"><input type="checkbox" id="meta-auto" checked> Postar sozinho ao cadastrar, vender ou alugar</label>
+        <div class="linha-botoes">
+          <button class="botao botao-laranja" id="meta-ligar">Ligar as redes</button>
+          <button class="botao botao-claro" id="meta-desligar">Desligar este aparelho</button>
+        </div>
+        <p class="sub" style="font-size:.85rem;margin:8px 0 0">Precisa do "Site no ar" ligado: a arte do post fica guardada lá para o Instagram buscar.</p>
+      </div>
+      <div class="bloco">
+        <div class="linha-botoes" style="margin:0">
+          <button class="botao botao-laranja" id="exportar">Baixar arquivo dos imóveis</button>
+          <label class="botao botao-claro">Abrir arquivo salvo<input type="file" id="importar" accept=".json" hidden></label>
+          <button class="botao botao-claro" id="zerar">Começar do zero</button>
+          <button class="botao botao-claro" id="exemplos">Voltar aos exemplos</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
+<script src="dados.js?v=6"></script>
+<script src="comum.js?v=6"></script>
+<script src="admin.js?v=6"></script>
+<script src="gestao.js?v=6"></script>
+</body>
+</html>

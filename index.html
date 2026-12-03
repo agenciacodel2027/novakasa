@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Kasa Imobiliária — casas, apartamentos, lotes e chácaras</title>
+<meta name="description" content="Imóveis para comprar e alugar com a Nova Kasa Imobiliária. Atendimento pelo WhatsApp (34) 99960-5131.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link rel="preload" as="image" href="fotos/dayana-recorte.webp" fetchpriority="high">
+<script>
+  // Visual escolhido (?tema=elegante | premium | original), guardado neste aparelho. Aplica antes de desenhar, sem piscar.
+  (function () {
+    var q = (location.search.match(/[?&]tema=(\w+)/) || [])[1], t = q || localStorage.getItem("novakasa_tema") || "";
+    if (q) localStorage.setItem("novakasa_tema", q);
+    if (t === "elegante" || t === "premium") {
+      document.documentElement.classList.add("tema-" + t);
+      document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap">');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="estilo.css?v=8">
+</head>
+<body>
+<div class="faixa-amostra" id="faixa-amostra" hidden><b>Site de demonstração.</b> Imóveis reais do Instagram da Nova Kasa; os "negócios fechados" são ilustrativos. <a href="admin.html">Abrir o painel da imobiliária →</a></div>
+
+<header class="topo">
+  <div class="envolve">
+    <a href="#" id="logo-topo" aria-label="Início"></a>
+    <nav>
+      <a href="#imoveis">Imóveis</a>
+      <a href="#mapa-secao">Mapa</a>
+      <a href="#fechados">Vendidos</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#simulador">Financiamento</a>
+      <a href="#anunciar">Anunciar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="botao botao-whats" id="whats-topo" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="envolve abertura-grade">
+      <div class="abertura-texto">
+        <div class="selo-premio" id="selo-premio" hidden>🏆 <span></span></div>
+        <h1>O lugar certo para a sua <em>nova casa</em>.</h1>
+        <p>Casas, apartamentos, lotes e chácaras para comprar ou alugar. Conte o que você procura e a gente encontra com você.</p>
+      </div>
+    </div>
+    <div class="abertura-pessoa" id="abertura-foto" hidden>
+      <div class="camada halo" data-prof="10"></div>
+      <svg class="camada telhado" data-prof="18" viewBox="0 0 400 300" aria-hidden="true"><path d="M20 290 V150 L200 20 L380 150 V290" fill="none" stroke="#F7941D" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/><g fill="none" stroke="#F7941D" stroke-width="8" opacity=".55"><rect x="290" y="170" width="56" height="56"/><path d="M318 170v56M290 198h56"/></g></svg>
+      <img class="camada pessoa" data-prof="5" src="fotos/dayana-recorte.webp" alt="Dayana Caetano, à frente da Nova Kasa Imobiliária" width="910" height="900" fetchpriority="high">
+      <div class="camada selo-flutua s1" data-prof="26"><span>🏆</span><div><b>Mérito Empresarial</b><small>Excelência em Imobiliária 2026</small></div></div>
+      <div class="camada selo-flutua s2" data-prof="32"><span>🔑</span><div><b>+5 anos</b><small>no mercado imobiliário</small></div></div>
+      <div class="assinatura"><b>Dayana Caetano</b><small>Nova Kasa Imobiliária</small></div>
+    </div>
+  </section>
+
+  <div class="envolve">
+    <form class="busca" id="busca">
+      <label>Quero
+        <select name="finalidade"><option value="">Comprar ou alugar</option><option value="venda">Comprar</option><option value="aluguel">Alugar</option></select>
+      </label>
+      <label>Tipo
+        <select name="tipo"><option value="">Todos</option></select>
+      </label>
+      <label>Bairro
+        <select name="bairro"><option value="">Todos</option></select>
+      </label>
+      <label>Valor até
+        <input name="max" inputmode="numeric" placeholder="Ex.: 300.000">
+      </label>
+      <button class="botao botao-laranja" type="submit">Buscar imóveis</button>
+    </form>
+  </div>
+
+  <section id="mapa-secao" class="mapa-secao">
+    <div class="envolve">
+      <div class="mapa-topo">
+        <div><small>Coromandel · MG</small><h2>Explore os imóveis no mapa</h2></div>
+        <div class="mapa-contagem" id="mapa-contagem"></div>
+      </div>
+      <div class="mapa-moldura">
+        <div id="mapa" class="mapa" role="region" aria-label="Mapa dos imóveis"></div>
+        <div class="mapa-lista" id="mapa-lista" aria-label="Imóveis do mapa"></div>
+      </div>
+      <p class="mapa-dica">👆 Toque num imóvel da lista para achar no mapa, ou num pino para ver as fotos. <span class="legenda-mapa"><span><i class="pino-cor venda"></i>À venda</span><span><i class="pino-cor aluguel"></i>Para alugar</span></span></p>
+    </div>
+  </section>
+
+  <section id="imoveis">
+    <div class="envolve">
+      <div class="titulo-secao">
+        <div>
+          <h2 id="titulo-lista">Imóveis em destaque</h2>
+          <p id="resumo-lista">Escolha um imóvel para ver os detalhes.</p>
+        </div>
+        <div class="abas" role="tablist">
+          <button type="button" data-aba="" class="ativo">Todos</button>
+          <button type="button" data-aba="venda">À venda</button>
+          <button type="button" data-aba="aluguel">Para alugar</button>
+          <button type="button" data-aba="favoritos">♥ Salvos</button>
+        </div>
+      </div>
+      <div class="barra-filtros">
+        <div class="chips" id="chips-quartos"><span>Quartos</span><button type="button" data-q="0" class="ativo">Todos</button><button type="button" data-q="1">1+</button><button type="button" data-q="2">2+</button><button type="button" data-q="3">3+</button><button type="button" data-q="4">4+</button></div>
+        <label>Ordenar<select id="ordenar"><option value="">Destaques</option><option value="recentes">Mais recentes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option></select></label>
+        <label>Código<input id="busca-codigo" placeholder="Ex.: EX3" autocomplete="off"></label>
+      </div>
+      <div class="grade" id="grade"></div>
+      <div class="me-avise">
+        <div><b>Não achou o que procura?</b><span>Diga o que você quer e a Nova Kasa avisa no WhatsApp quando chegar um imóvel assim.</span></div>
+        <form id="form-avise"><input name="pedido" required placeholder="Ex.: casa 3 quartos no Centro até 400 mil"><button class="botao botao-laranja">Me avise</button></form>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="fechados" id="fechados" hidden>
+    <div class="envolve">
+      <div class="titulo-secao">
+        <div><h2>Negócios fechados</h2><p>Cada carimbo é uma família com a chave na mão.</p></div>
+        <div class="placar" id="placar-fechados"></div>
+      </div>
+      <div class="grade" id="grade-fechados"></div>
+    </div>
+  </section>
+
+  <section class="quem-somos" id="quem-somos">
+    <div class="envolve quem-grade">
+      <figure class="quem-foto">
+        <img src="fotos/equipe-topo.webp" alt="Equipe da Nova Kasa Imobiliária na entrega do Mérito Empresarial 2026" width="560" height="700" loading="lazy">
+        <figcaption>🏆 Mérito Empresarial 2026 · ACIC-CDL</figcaption>
+      </figure>
+      <div class="quem-texto">
+        <small>Quem cuida do seu imóvel</small>
+        <h2>Confiança que se constrói todos os dias</h2>
+        <p>À frente da Nova Kasa está Dayana Caetano de Souza, com mais de cinco anos de experiência no mercado imobiliário. Com pouco tempo de casa, a imobiliária já virou referência em aluguel de imóveis em Coromandel, com transparência em cada negociação e atendimento próximo de cada cliente.</p>
+        <div class="premios">
+          <div><span>🏆</span><b>Mérito Empresarial 2026</b><small>Excelência em Imobiliária · ACIC-CDL</small></div>
+          <div><span>🎖️</span><b>Marca de Credibilidade 2026</b><small>Revista Painel</small></div>
+        </div>
+        <a class="botao botao-laranja" id="whats-quem" target="_blank" rel="noopener">Falar com a equipe</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <div class="envolve">
+      <div class="simulador">
+        <div>
+          <h2>Quanto fica a parcela?</h2>
+          <p>Simule o financiamento em segundos. Depois, a Nova Kasa faz a simulação oficial no banco com você, usando FGTS se tiver.</p>
+          <div class="sim-campos">
+            <label>Valor do imóvel<input id="sim-valor" inputmode="numeric" value="300.000"></label>
+            <label>Entrada<input id="sim-entrada" inputmode="numeric" value="60.000"></label>
+            <label>Prazo: <b id="sim-prazo-txt">30 anos</b><input id="sim-prazo" type="range" min="5" max="35" step="1" value="30"></label>
+            <label>Juros ao ano (%)<input id="sim-juros" type="number" step="0.1" min="0" value="10.5"></label>
+          </div>
+        </div>
+        <div class="sim-resultado">
+          <div id="sim-resultado"></div>
+          <a class="botao botao-whats" id="sim-whats" target="_blank" rel="noopener">Quero ajuda com o financiamento</a>
+          <small class="sim-nota">Valor aproximado, sem seguros e taxas do banco.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="envolve">
+      <div class="titulo-secao"><div><h2>Como a Nova Kasa ajuda</h2><p>Do primeiro contato até a chave na mão.</p></div></div>
+      <div class="grade-3">
+        <div class="servico">
+          <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+          <h3>Comprar e vender</h3>
+          <p>Mostramos as opções que cabem no seu bolso e cuidamos da negociação e dos documentos.</p>
+        </div>
+        <div class="servico">
+          <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2"/></svg></div>
+          <h3>Alugar sem dor de cabeça</h3>
+          <p>Visita, contrato e vistoria acompanhados de perto, para quem aluga e para quem é dono.</p>
+        </div>
+        <div class="servico">
+          <div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3>Financiamento</h3>
+          <p>Orientação para usar financiamento e FGTS, com a simulação feita junto com você.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes">
+    <div class="envolve">
+      <div class="titulo-secao">
+        <div><h2>Siga a Nova Kasa</h2><p>Imóveis novos aparecem primeiro no Instagram.</p></div>
+        <div class="redes" id="redes-topo"></div>
+      </div>
+      <div class="posts-insta" id="posts-insta"></div>
+    </div>
+  </section>
+
+  <section id="anunciar">
+    <div class="envolve">
+      <div class="anunciar">
+        <div>
+          <h2>Quer vender ou alugar o seu imóvel?</h2>
+          <p>Mande as informações pelo WhatsApp. A gente avalia, fotografa e divulga.</p>
+        </div>
+        <a class="botao botao-claro" id="whats-anunciar" target="_blank" rel="noopener">Anunciar meu imóvel</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="contato">
+  <div class="envolve">
+    <div class="colunas">
+      <div>
+        <span class="logo-claro" id="logo-rodape"></span>
+        <p id="texto-rodape">Imobiliária com atendimento próximo, do primeiro contato até a entrega das chaves.</p>
+      </div>
+      <div>
+        <h4>Fale com a gente</h4>
+        <a id="rodape-whats" target="_blank" rel="noopener"></a>
+        <a id="rodape-email"></a>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <a id="rodape-insta" target="_blank" rel="noopener"></a>
+        <a id="rodape-threads" target="_blank" rel="noopener"></a>
+        <div class="redes redes-rodape" id="redes-rodape"></div>
+      </div>
+    </div>
+    <div class="final"><span id="copy"></span><span id="creci"></span></div>
+  </div>
+</footer>
+
+<div class="janela" id="janela" role="dialog" aria-modal="true">
+  <div class="caixa" id="janela-caixa"></div>
+</div>
+
+<button class="robo-botao" id="robo-botao" aria-label="Abrir o assistente">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-linecap="round" stroke-width="3"/></svg>
+  <span class="bolinha"></span>
+</button>
+<div class="robo-dica" id="robo-dica" hidden>Oi! Posso te ajudar a achar um imóvel? 🏠</div>
+<div class="robo" id="robo">
+  <div class="cabeca">
+    <div class="avatar">NK</div>
+    <div><b>Assistente Nova Kasa</b><small>Responde na hora · 24 horas</small></div>
+    <button id="robo-fechar" aria-label="Fechar">×</button>
+  </div>
+  <div class="conversa" id="conversa"></div>
+  <form id="robo-form"><input id="robo-texto" placeholder="Escreva aqui..." autocomplete="off"><button aria-label="Enviar">➤</button></form>
+</div>
+
+<script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
+<script defer src="dados.js?v=6"></script>
+<script defer src="comum.js?v=6"></script>
+<script defer src="site.js?v=6"></script>
+<script defer src="temas.js?v=7"></script>
+<script defer src="robo.js?v=6"></script>
+</body>
+</html>
