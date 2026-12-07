@@ -577,3 +577,32 @@ a.cartao { color: inherit; text-decoration: none; }
 .abertura-confianca span { color: rgba(255,255,255,.72); font-size: .76rem; }
 .abertura.com-vitrine .selo-premio { display: none; }
 @media (max-width: 860px) { .botao-abertura { flex: 1 1 100%; justify-content: center; } .abertura-confianca { gap: 12px 0; } .abertura-confianca li { padding: 2px 12px; white-space: normal; flex: 1 1 40%; } .abertura.com-vitrine .envolve { padding-bottom: 370px; } }
+
+/* Cartão do imóvel no carrossel: vidro azul da marca, mais elegante (07/12/2026) */
+.vitrine-info { width: 470px; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px; background: rgba(27, 36, 104, .55); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255,255,255,.22); border-left: 1px solid rgba(255,255,255,.22); border-radius: 16px; box-shadow: 0 24px 60px rgba(8, 12, 40, .45); color: #fff; transform: translateY(14px); opacity: 0; transition: opacity .8s .35s ease, transform .8s .35s ease; }
+.vitrine-slide.ativo .vitrine-info { transform: none; opacity: 1; }
+.vitrine-mini { width: 150px; height: 150px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.vitrine-selo { color: var(--laranja); letter-spacing: .2em; font-size: .66rem; }
+.vitrine-info b { color: #fff; font-size: 1.18rem; font-weight: 600; line-height: 1.3; }
+.vitrine-local { color: rgba(255,255,255,.75); font-size: .85rem; }
+.vitrine-local::before { content: "📍 "; }
+.vitrine-preco { color: #fff; font-size: 1.35rem; font-weight: 700; margin-top: 8px; }
+.vitrine-preco::after { content: "Ver detalhes  →"; display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 999px; background: var(--laranja); color: #fff; font-size: .78rem; font-weight: 600; letter-spacing: .02em; transition: transform .2s; }
+.vitrine-slide:hover .vitrine-preco::after { transform: translateX(3px); }
+.vitrine-txt { gap: 4px; }
+@media (max-width: 860px) {
+  .vitrine-info { width: auto; grid-template-columns: 96px 1fr; gap: 14px; padding: 12px; border-radius: 14px; }
+  .vitrine-mini { width: 96px; height: 96px; border-radius: 10px; }
+  .vitrine-info b { font-size: 1rem; }
+  .vitrine-preco { font-size: 1.1rem; }
+  .vitrine-preco::after { padding: 6px 12px; margin-top: 8px; }
+}
+
+/* Mapa noturno (depois das 18h ou pelo botão) */
+.mapa-noite { border: 0; background: #fff; color: var(--azul-escuro); font: 600 .8rem Poppins, sans-serif; padding: 8px 14px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
+#mapa.noturno .mapa-noite { background: var(--azul-escuro); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#mapa.noturno { background: #1d1f24; }
+#mapa.noturno .pino-casa svg { filter: drop-shadow(0 0 8px rgba(247,148,29,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+#mapa.noturno .pino-casa span { border-color: rgba(255,255,255,.85); }
+#mapa.noturno .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.95) saturate(.35) sepia(.15) hue-rotate(185deg); }
+#mapa.noturno .mapa-suave { filter: none; }

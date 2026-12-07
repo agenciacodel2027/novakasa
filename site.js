@@ -325,7 +325,26 @@
     if (!mapa) {
       mapa = L.map("mapa", { scrollWheelZoom: true, touchZoom: true, doubleClickZoom: true, wheelPxPerZoomLevel: 90, zoomControl: false }).setView(C.mapaCentro || [-18.4733, -47.2003], 14);
       L.control.zoom({ position: "bottomright" }).addTo(mapa);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap", className: "mapa-suave" }).addTo(mapa);
+      // Mapa de dia e de noite: das 18h às 6h ele abre escuro sozinho; o botão troca na hora
+      const DIA_MAPA = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap", className: "mapa-suave" });
+      const hora = new Date().getHours();
+      let noite = hora >= 18 || hora < 6;
+      const botaoNoite = L.control({ position: "topright" });
+      botaoNoite.onAdd = () => {
+        const b = L.DomUtil.create("button", "mapa-noite");
+        b.type = "button";
+        L.DomEvent.disableClickPropagation(b);
+        b.onclick = () => { noite = !noite; aplicar(); };
+        return b;
+      };
+      botaoNoite.addTo(mapa);
+      function aplicar() {
+        if (!mapa.hasLayer(DIA_MAPA)) DIA_MAPA.addTo(mapa);
+        $("#mapa").classList.toggle("noturno", noite);
+        const b = document.querySelector(".mapa-noite");
+        if (b) { b.textContent = noite ? "☀️ Visão de dia" : "🌙 Visão noturna"; b.setAttribute("aria-pressed", noite); }
+      }
+      aplicar();
       camada = L.layerGroup().addTo(mapa);
     }
     camada.clearLayers(); marcadores = {};
