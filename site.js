@@ -82,11 +82,36 @@
     pontos.innerHTML = naVitrine.map((_, n) => `<button type="button" class="${n ? "" : "ativo"}" aria-label="Imóvel ${n + 1}"></button>`).join("");
     const slides = [...palco.children], bolinhas = [...pontos.children];
     let atual = 0, timer = 0;
+    const aoTrocar = [];
     const ir = n => {
       atual = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle("ativo", k === atual));
       bolinhas.forEach((b, k) => b.classList.toggle("ativo", k === atual));
+      aoTrocar.forEach(f => f(atual));
     };
+    // Layouts do carrossel: "vidro" (padrão), "faixa", "janela" e "lateral". Para ver outro: ?vitrine=faixa
+    const skin = new URLSearchParams(location.search).get("vitrine") || C.layoutVitrine || "vidro";
+    const abert = $(".abertura"); abert.classList.add("skin-" + skin);
+    const cartao = (i, n, cls) => `<a class="${cls}${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" data-n="${n}">
+        <span class="vc-foto">${NK.imagem(i)}</span><span class="vc-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vc-preco">${NK.preco(i)}</span></span></a>`;
+    if (skin === "faixa" || skin === "lateral") {
+      const box = document.createElement("div"); box.className = "vitrine-" + skin;
+      box.innerHTML = (skin === "lateral" ? '<span class="vl-titulo">Imóveis em destaque</span>' : "") + naVitrine.map((i, n) => cartao(i, n, "vc")).join("");
+      $("#abertura-vitrine").appendChild(box);
+      const cs = [...box.querySelectorAll(".vc")];
+      aoTrocar.push(k => { cs.forEach((c, j) => c.classList.toggle("ativo", j === k)); if (skin === "faixa") cs[k].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); });
+      box.addEventListener("mouseenter", () => { const c = cs.find(x => x.matches(":hover")); });
+      cs.forEach((c, j) => c.addEventListener("mouseenter", () => { ir(j); clearInterval(timer); }));
+      box.addEventListener("click", e => { const c = e.target.closest(".vc"); if (c) { e.preventDefault(); abrir(c.dataset.id); } });
+    }
+    if (skin === "janela") {
+      const box = document.createElement("div"); box.className = "vitrine-janela";
+      box.innerHTML = naVitrine.map((i, n) => cartao(i, n, "vj")).join("");
+      $("#abertura-vitrine").appendChild(box);
+      const cs = [...box.querySelectorAll(".vj")];
+      aoTrocar.push(k => cs.forEach((c, j) => c.classList.toggle("ativo", j === k)));
+      box.addEventListener("click", e => { const c = e.target.closest(".vj"); if (c) { e.preventDefault(); abrir(c.dataset.id); } });
+    }
     const girar = () => { clearInterval(timer); if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => ir(atual + 1), 5000); };
     bolinhas.forEach((b, k) => b.onclick = () => { ir(k); girar(); });
     $("#vitrine-ant").onclick = () => { ir(atual - 1); girar(); };
