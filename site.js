@@ -32,10 +32,12 @@
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
     threads: '<path d="M16.5 11.2c-.3-2.4-1.9-3.7-4.3-3.7-2 0-3.4.9-4 2.4M8.2 15c.4 1.5 1.8 2.3 3.6 2.2 2.3-.1 3.4-1.6 3.4-3.4 0-1.6-1.3-2.6-3.3-2.6-1.9 0-3 .8-3 2 0 1 .9 1.7 2.3 1.6 1.7-.1 2.6-1.4 2.6-3.5"/><path d="M19 8.5C17.8 5 15.2 3 12 3 6.9 3 4 6.6 4 12s2.9 9 8 9c3.6 0 6.3-1.9 7-5"/>',
     whatsapp: '<path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2Z"/>',
-    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/>'
   };
   const REDES = [
     ["instagram", "Instagram", "https://www.instagram.com/" + C.instagram],
+    ...(C.facebook ? [["facebook", "Facebook", C.facebook]] : []),
     ["threads", "Threads", "https://www.threads.net/@" + C.threads],
     ["whatsapp", "WhatsApp", NK.linkWhats("Olá, Nova Kasa! Vim pelo site.")],
     ["email", "E-mail", "mailto:" + C.email]
@@ -59,6 +61,8 @@
     }, { rootMargin: "400px" });
     carregarInsta.observe($("#redes"));
   } else $("#redes").hidden = true;
+  if (C.endereco) { $("#rodape-endereco").textContent = "📍 " + C.endereco; $("#rodape-endereco").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.endereco.replace(/ · /g, ", ")); }
+  if (C.cnpj) $("#empresa").textContent = (C.razaoSocial ? C.razaoSocial + " · " : "") + "CNPJ " + C.cnpj;
   $("#copy").textContent = "© " + new Date().getFullYear() + " " + C.nome + (C.cidade ? " · " + C.cidade : "");
   if (C.frase) $("#texto-rodape").textContent = "Avaliação, venda e aluguel de imóveis" + (C.cidade ? " em " + C.cidade.replace("-", " - ") : "") + ". " + C.frase;
   if (C.cidade) document.querySelector(".abertura p").textContent = "Avaliação, venda e aluguel de imóveis em " + C.cidade.replace("-", " - ") + ". Conte o que você procura e a gente encontra com você.";

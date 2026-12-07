@@ -10,8 +10,12 @@ window.NK_CONFIG = {
   email: "imobiliarianokasa@gmail.com",
   instagram: "novakasaimobiliaria",
   threads: "novakasaimobiliaria",
+  facebook: "",                       // PENDENTE: link da página do Facebook (ex.: https://www.facebook.com/novakasaimobiliaria)
   // Posts do Instagram deles mostrados no site (o código do link instagram.com/p/CODIGO)
   postsInstagram: ["DgXiAH8nOEz", "DgaV2pDpvf7", "DgaVqwspRbG"],
+  razaoSocial: "NovaKasa Administração e Empreendimentos Imobiliários Ltda",   // Receita Federal, 07/12/2026
+  cnpj: "55.729.406/0001-00",
+  endereco: "Rua Juvêncio Machado, 95 · São Domingos · Coromandel - MG · CEP 38552-008",
   cidade: "Coromandel-MG",             // da bio do Instagram deles
   frase: "A confiança que você precisa para realizar seu sonho de conforto e tranquilidade.",
   premio: "Mérito Empresarial 2026 · Excelência em Imobiliária",  // post do Instagram de 30/09/2026
