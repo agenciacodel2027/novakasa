@@ -15,6 +15,7 @@
   $("#logo-rodape").innerHTML = NK.logo(80);
   if (C.amostra) $("#faixa-amostra").hidden = false;
   $("#whats-topo").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site.");
+  if ($("#whats-abertura")) $("#whats-abertura").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com um corretor.");
   $("#whats-quem").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com a equipe.");
   $("#whats-anunciar").href = NK.linkWhats("Olá, Nova Kasa! Quero anunciar o meu imóvel.");
   $("#rodape-whats").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site.");
@@ -66,10 +67,13 @@
   if (naVitrine.length) {
     $("#abertura-vitrine").hidden = false; $(".abertura").classList.add("com-vitrine");
     const palco = $("#vitrine-palco"), pontos = $("#vitrine-pontos");
+    // Fundo: fotos de casas em alta qualidade (ilustrativas, Unsplash). O cartão mostra o imóvel real da Nova Kasa.
+    const FUNDOS = (C.fundosAbertura && C.fundosAbertura.length ? C.fundosAbertura : ["photo-1600596542815-ffad4c1539a9", "photo-1600585154340-be6161a56a0c", "photo-1613490493576-7fde63acd811", "photo-1600607687939-ce8a6c25118c"])
+      .map(f => f.startsWith("photo-") ? "https://images.unsplash.com/" + f + "?w=1920&q=75&auto=format&fit=crop" : f);
     palco.innerHTML = naVitrine.map((i, n) => `
       <a class="vitrine-slide${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" aria-label="${NK.esc(i.titulo)}">
-        <div class="vitrine-foto">${NK.imagem(i)}</div>
-        <div class="vitrine-info"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vitrine-preco">${NK.preco(i)}</span></div>
+        <div class="vitrine-foto"><img src="${NK.esc(FUNDOS[n % FUNDOS.length])}" alt="" ${n ? 'loading="lazy"' : 'fetchpriority="high"'}></div>
+        <div class="vitrine-info"><span class="vitrine-mini">${NK.imagem(i)}</span><span class="vitrine-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vitrine-preco">${NK.preco(i)}</span></span></div>
       </a>`).join("");
     pontos.innerHTML = naVitrine.map((_, n) => `<button type="button" class="${n ? "" : "ativo"}" aria-label="Imóvel ${n + 1}"></button>`).join("");
     const slides = [...palco.children], bolinhas = [...pontos.children];
@@ -333,8 +337,8 @@
       }
       pontos.push(p);
       const rotulo = i.preco ? NK.preco(i).replace(/\s/g, " ").replace(/\.000(?=\D|$)/, " mil").replace(",00", "") : "Consulte";
-      const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -46],
-        html: `<div class="pino-preco ${i.finalidade}"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>${NK.esc(rotulo)}</div>` });
+      const icone = L.divIcon({ className: "", iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -62],
+        html: `<div class="pino-casa ${i.finalidade}"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 9 L91 45 V86 Q91 91 86 91 H14 Q9 91 9 86 V45 Z" fill="#fff" stroke="#F15A22" stroke-width="9" stroke-linejoin="round"/><g fill="none" stroke="#F15A22" stroke-width="4.5"><rect x="35" y="50" width="30" height="28"/><path d="M50 50 V78 M35 64 H65"/></g><path d="M50 9 L66 23" stroke="#2E3192" stroke-width="9" stroke-linecap="round"/></svg><span>${NK.esc(rotulo)}</span></div>` });
       marcadores[i.id] = L.marker(p, { icon: icone, title: i.titulo }).addTo(camada).bindPopup(`
         <div class="pop">${NK.imagem(i, "pop-foto")}<b>${NK.preco(i)}</b><span>${NK.esc(i.titulo)}</span>
         <small>📍 ${NK.esc(i.bairro)}${exato ? "" : " · localização aproximada"}</small><button type="button" data-abrir="${i.id}">Ver fotos e detalhes</button></div>`, { maxWidth: 240 });
