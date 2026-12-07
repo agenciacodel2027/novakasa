@@ -598,11 +598,3 @@ a.cartao { color: inherit; text-decoration: none; }
   .vitrine-preco::after { padding: 6px 12px; margin-top: 8px; }
 }
 
-/* Mapa noturno (depois das 18h ou pelo botão) */
-.mapa-noite { border: 0; background: #fff; color: var(--azul-escuro); font: 600 .8rem Poppins, sans-serif; padding: 8px 14px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
-#mapa.noturno .mapa-noite { background: var(--azul-escuro); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
-#mapa.noturno { background: #1d1f24; }
-#mapa.noturno .pino-casa svg { filter: drop-shadow(0 0 8px rgba(247,148,29,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
-#mapa.noturno .pino-casa span { border-color: rgba(255,255,255,.85); }
-#mapa.noturno .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.95) saturate(.35) sepia(.15) hue-rotate(185deg); }
-#mapa.noturno .mapa-suave { filter: none; }
