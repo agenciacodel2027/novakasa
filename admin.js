@@ -654,6 +654,97 @@
     $("#gh-desligar").onclick = () => { if (confirm("Tirar a chave deste aparelho? O site continua no ar.")) { localStorage.removeItem(GH_CHAVE); $("#gh-chave").value = ""; ghStatus("Desligado neste aparelho. O site continua no ar."); } };
   })();
 
+  // ---------- Vídeo para os Reels ----------
+  // O vídeo vai para o site (GitHub) e de lá o Instagram e o Facebook buscam pelo endereço público.
+  let reelsArq = null;
+  function reelsStatus(t, tipo) { const p = $("#reels-status"); p.textContent = t; p.className = "sub " + (tipo || ""); }
+  function limparReels() {
+    reelsArq = null; $("#reels-arquivo").value = "";
+    const v = $("#reels-previa"); v.hidden = true; v.removeAttribute("src"); v.load();
+    $("#reels-vazio").hidden = false; $("#reels-trocar").hidden = true; $("#reels-postar").disabled = true;
+    $("#reels-info").textContent = "Nenhum vídeo escolhido.";
+  }
+  $("#reels-trocar").onclick = () => $("#reels-arquivo").click();
+  $("#reels-arquivo").addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    const mb = f.size / 1048576;
+    if (mb > 95) { reelsStatus("Esse vídeo tem " + mb.toFixed(0) + " MB. O limite é 95 MB: grave mais curto ou exporte em qualidade menor.", "erro"); e.target.value = ""; return; }
+    reelsArq = f;
+    const v = $("#reels-previa"); v.src = URL.createObjectURL(f); v.hidden = false; $("#reels-vazio").hidden = true;
+    $("#reels-trocar").hidden = false; $("#reels-postar").disabled = false; reelsStatus("");
+    v.onloadedmetadata = () => {
+      const seg = Math.round(v.duration), deitado = v.videoWidth > v.videoHeight;
+      $("#reels-info").textContent = f.name + " · " + mb.toFixed(1) + " MB · " + Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0") + (deitado ? " · ⚠️ vídeo deitado: nos Reels fica melhor em pé" : "");
+      if (seg < 3 || seg > 900) { reelsStatus("Os Reels aceitam vídeos de 3 segundos a 15 minutos.", "erro"); $("#reels-postar").disabled = true; }
+    };
+  });
+  function arquivoBase64(f) {
+    return new Promise((ok, falha) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => falha(new Error("não consegui ler o vídeo")); r.readAsDataURL(f); });
+  }
+  const esperar = ms => new Promise(r => setTimeout(r, ms));
+  async function esperarNoAr(url) {
+    for (let n = 0; n < 40; n++) {
+      try { const r = await fetch(url, { method: "HEAD", cache: "no-store" }); if (r.ok) return; } catch (e) {}
+      await esperar(6000);
+    }
+    throw new Error("o vídeo demorou para aparecer no site");
+  }
+  async function reelsInstagram(meta, url, texto) {
+    const criado = await graph(meta.ig + "/media", { media_type: "REELS", video_url: url, caption: texto, share_to_feed: "true" });
+    for (let n = 0; n < 60; n++) {
+      await esperar(5000);
+      const st = await graph(criado.id, { fields: "status_code" }, "GET");
+      if (st.status_code === "FINISHED") break;
+      if (st.status_code === "ERROR" || st.status_code === "EXPIRED") throw new Error("o Instagram recusou o vídeo (formato ou tamanho)");
+      if (n === 59) throw new Error("o Instagram demorou demais para preparar o vídeo");
+    }
+    await graph(meta.ig + "/media_publish", { creation_id: criado.id });
+  }
+  async function reelsFacebook(meta, url, texto) {
+    try {
+      const ini = await graph(meta.fb + "/video_reels", { upload_phase: "start" });
+      const r = await fetch("https://rupload.facebook.com/video-upload/v21.0/" + ini.video_id, { method: "POST", headers: { Authorization: "OAuth " + meta.chave, file_url: url } });
+      if (!r.ok) throw new Error("envio recusado");
+      await graph(meta.fb + "/video_reels", { upload_phase: "finish", video_id: ini.video_id, video_state: "PUBLISHED", description: texto });
+    } catch (e) {
+      // Plano B: vídeo comum na página (vídeo em pé o Facebook também mostra como Reel)
+      await graph(meta.fb + "/videos", { file_url: url, description: texto });
+    }
+  }
+  $("#reels-postar").onclick = async () => {
+    const im = imoveis.find(i => i.id === $("#post-imovel").value);
+    if (!im || !reelsArq) return;
+    const texto = $("#legenda").value, meta = metaConf(), gh = ghConf(), botao = $("#reels-postar");
+    if (!gh || !meta) {
+      // Sem as redes ligadas: entrega o vídeo e a legenda para postar à mão
+      try { await navigator.clipboard.writeText(texto); } catch (e) {}
+      if (navigator.canShare && navigator.canShare({ files: [reelsArq] })) { try { await navigator.share({ files: [reelsArq], text: texto }); } catch (e) { return; } }
+      else { window.open("https://www.instagram.com/", "_blank", "noopener"); }
+      reelsStatus("Legenda copiada. Para postar sozinho, ligue o site e as redes em \"Salvar e publicar\".", "");
+      return;
+    }
+    botao.disabled = true;
+    try {
+      const ext = (reelsArq.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4";
+      const nome = "videos/" + im.id + "-" + Date.now().toString(36) + "." + ext;
+      reelsStatus("1/3 · Enviando o vídeo para o site… (pode levar alguns minutos)");
+      await ghGravar(gh, nome, await arquivoBase64(reelsArq), "Vídeo do imóvel " + im.id);
+      const url = "https://" + gh.dono.toLowerCase() + ".github.io/" + gh.repo + "/" + nome;
+      reelsStatus("2/3 · Esperando o vídeo aparecer no site…");
+      await esperarNoAr(url);
+      if ($("#reels-site").checked) { im.video = nome; salvar(); }
+      const feitos = [], falhas = [];
+      if (meta.ig) { reelsStatus("3/3 · Postando nos Reels do Instagram… (o Instagram prepara o vídeo, aguarde)"); try { await reelsInstagram(meta, url, texto); feitos.push("Instagram"); } catch (e) { falhas.push("Instagram: " + e.message); } }
+      if (meta.fb) { reelsStatus("3/3 · Postando no Facebook…"); try { await reelsFacebook(meta, url, texto); feitos.push("Facebook"); } catch (e) { falhas.push("Facebook: " + e.message); } }
+      if (!feitos.length) throw new Error(falhas.join(" · ") || "nenhuma rede ligada");
+      im.postado = true; im.postadoEm = new Date().toISOString().slice(0, 10); salvar();
+      reelsStatus("✔ Postado nos Reels do " + feitos.join(" e do ") + "." + (falhas.length ? " ⚠️ " + falhas.join(" · ") : ""), falhas.length ? "" : "ok");
+      avisar("✔ Vídeo postado."); limparReels();
+    } catch (e) {
+      reelsStatus("Não postou: " + e.message + ".", "erro");
+    } finally { botao.disabled = !reelsArq; }
+  };
+
   // Ponte para o gestao.js
   window.NKP = {
     get imoveis() { return imoveis; },

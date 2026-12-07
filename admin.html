@@ -184,6 +184,29 @@
     .lado button.menu-principal { margin: 0; }
     .conteudo { padding: 20px 16px; }
   }
+/* Vídeo para os Reels */
+.bloco-reels{margin-top:18px}
+.reels-area{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+.reels-escolher{display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;border:1.5px dashed #c9cbe0;border-radius:12px;background:#f7f7fb;cursor:pointer;text-align:center;color:#2E3192;font-weight:600;padding:12px;overflow:hidden}
+.reels-escolher:hover{border-color:#F15A22}
+.reels-escolher small{font-weight:400;color:#666}
+.reels-escolher video{width:100%;height:100%;object-fit:cover;border-radius:8px;background:#000}
+#reels-status.ok{color:#1a7f37}#reels-status.erro{color:#c0392b}
+@media(max-width:700px){.reels-area{grid-template-columns:1fr}.reels-escolher{max-width:220px;margin:0 auto}}
+/* Agenda, chaves e relatórios */
+.titulo-parte{font-size:1.05rem;color:#1B2468;margin:22px 0 10px}
+.chave-codigo{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#1B2468;white-space:nowrap}
+.chave-codigo::before{content:"";width:10px;height:22px;border-radius:4px;background:var(--cor)}
+.busca-chave{width:100%;border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;margin-bottom:12px;font:inherit}
+#fila-whats{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* Módulos bônus */
+.menu-bonus{margin:14px 4px 4px;padding-top:12px;border-top:1px solid #E8EAF0;display:flex;flex-direction:column}
+.menu-bonus span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F15A22}
+.menu-bonus small{font-size:.72rem;color:#8A90A2}
+.selo-bonus{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:99px;background:#FFF1E8;color:#C2410C;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:900px){.menu-bonus{margin:0 6px;padding:0 0 0 10px;border-top:0;border-left:1px solid #E8EAF0;justify-content:center;flex:none}}
+.bloco-reels [hidden]{display:none!important}
+.botao:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -194,11 +217,15 @@
     <button data-aba="lista"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Imóveis</button>
     <button data-aba="form" class="menu-principal"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar imóvel</button>
     <button data-aba="clientes"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Clientes</button>
-    <button data-aba="agenda"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda de visitas</button>
+    <button data-aba="agenda"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button>
     <button data-aba="alugueis"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg>Aluguéis</button>
     <button data-aba="leads" hidden><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Contatos do site</button>
     <button data-aba="post"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Postagem nas redes</button>
     <button data-aba="dados"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Salvar e publicar</button>
+    <div class="menu-bonus"><span>Módulos bônus</span><small>teste de 6 meses</small></div>
+    <button data-aba="chaves"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/><path d="M15 13.7v4"/></svg>Chaves</button>
+    <button data-aba="juridico"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="m4 7-2.5 6a3 3 0 0 0 5 0Z"/><path d="m20 7-2.5 6a3 3 0 0 0 5 0Z"/></svg>Jurídico</button>
+    <button data-aba="backup"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8a4 4 0 0 1-.5 10"/><path d="M12 12v8M9 17l3 3 3-3"/></svg>Backup</button>
     <a href="index.html" target="_blank" class="ver-site">Ver o site ↗</a>
   </aside>
 
@@ -312,8 +339,23 @@
 
     <!-- Agenda de visitas -->
     <section id="aba-agenda">
-      <h1>Agenda de visitas</h1>
-      <p class="sub">Marque a visita e mande a confirmação pelo WhatsApp com um toque. O painel lembra no dia, na tela "Hoje".</p>
+      <h1>Agenda</h1>
+      <p class="sub">Compromissos do dia e visitas. O painel avisa no celular na hora certa e mostra tudo na tela "Hoje".</p>
+      <h2 class="titulo-parte">📌 Compromissos <span class="selo-bonus">bônus</span></h2>
+      <form class="bloco" id="form-comp">
+        <div class="campos">
+          <label class="todo">O que fazer<input name="titulo" required placeholder="Ex.: levar contrato no cartório, ligar para o Sr. João, vistoria da casa 12"></label>
+          <label>Dia<input name="dia" type="date" required></label>
+          <label>Hora<input name="hora" type="time" value="09:00"></label>
+          <label>Avisar<select name="antes"><option value="10">10 min antes</option><option value="30" selected>30 min antes</option><option value="60">1 hora antes</option><option value="1440">1 dia antes</option></select></label>
+          <label>Observação<input name="obs" placeholder="opcional"></label>
+        </div>
+        <label class="check" style="margin-top:10px"><input type="checkbox" name="celular" checked> Colocar também na agenda do celular (avisa mesmo com o painel fechado)</label>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Marcar compromisso</button><button class="botao botao-claro" type="button" id="ligar-notif">🔔 Ligar notificações neste aparelho</button></div>
+        <p class="sub" id="notif-estado" style="margin:6px 0 0;font-size:.85rem"></p>
+      </form>
+      <div id="lista-comp"></div>
+      <h2 class="titulo-parte">🏠 Visitas</h2>
       <form class="bloco" id="form-visita">
         <div class="campos">
           <label>Dia<input name="dia" type="date" required></label>
@@ -333,7 +375,8 @@
       <h1>Aluguéis</h1>
       <p class="sub">Contratos de locação: vencimento do mês, cobrança, repasse ao proprietário, fim do contrato e reajuste. O painel avisa antes de vencer.</p>
       <div class="numeros" id="numeros-alugueis"></div>
-      <div class="linha-botoes" style="margin:0 0 14px"><button class="botao botao-laranja" id="novo-contrato">➕ Novo contrato</button></div>
+      <div class="linha-botoes" style="margin:0 0 14px"><button class="botao botao-laranja" id="novo-contrato">➕ Novo contrato</button><button class="botao botao-whats" id="cobrar-todos">💬 Avisar inquilinos no WhatsApp</button></div>
+      <div class="aviso" id="fila-whats" hidden></div>
       <form class="bloco" id="form-contrato" hidden>
         <div class="campos">
           <label class="largo">Imóvel<select name="imovel" required></select></label>
@@ -352,6 +395,101 @@
         <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Salvar contrato</button><button class="botao botao-claro" type="button" id="cancelar-contrato">Cancelar</button></div>
       </form>
       <div class="bloco"><table><thead><tr><th>Imóvel / inquilino</th><th>Aluguel</th><th>Este mês</th><th>Repasse</th><th>Contrato</th><th></th></tr></thead><tbody id="tabela-contratos"></tbody></table></div>
+      <div class="bloco">
+        <h3 style="margin-top:0">💠 Cobrança por PIX <span class="selo-bonus">bônus</span></h3>
+        <p class="sub" style="margin:0 0 12px">Coloque a chave PIX da imobiliária uma vez. Em cada contrato aparece o botão "PIX": ele gera o QR Code e o "copia e cola" com o valor certo e manda para o inquilino no WhatsApp. Boleto bancário: ligamos quando a imobiliária escolher o banco.</p>
+        <div class="campos" style="margin-bottom:22px">
+          <label class="largo">Chave PIX<input id="pix-chave" placeholder="CNPJ, e-mail, celular ou chave aleatória"></label>
+          <label>Nome de quem recebe<input id="pix-nome" placeholder="NOVAKASA"></label>
+          <label style="align-self:end"><button class="botao botao-claro" type="button" id="pix-salvar">Guardar chave PIX</button></label>
+        </div>
+        <h3 style="margin-top:0">📊 Relatórios de aluguel <span class="selo-bonus">bônus</span></h3>
+        <p class="sub" style="margin:0 0 12px">Escolha o mês. Com "Todos", sai o relatório da imobiliária; escolhendo um proprietário, sai o extrato dele para mandar no WhatsApp. Imprima ou salve em PDF.</p>
+        <div class="campos">
+          <label>Mês<input type="month" id="rel-mes"></label>
+          <label class="largo">Proprietário<select id="rel-dono"></select></label>
+          <label style="align-self:end"><button class="botao botao-laranja" type="button" id="rel-gerar">Gerar relatório</button></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chaves -->
+    <section id="aba-chaves">
+      <h1>Chaves</h1>
+      <p class="sub">Cada chave ganha um número (NK-001, NK-002...) e uma cor de chaveiro. A etiqueta mostra só o número: o endereço fica aqui no painel, por segurança. Saiu com alguém? Toque em "Emprestar".</p>
+      <div class="numeros" id="numeros-chaves"></div>
+      <div class="linha-botoes" style="margin:0 0 14px"><button class="botao botao-laranja" id="nova-chave">➕ Nova chave</button><button class="botao botao-claro" id="etiquetas-chaves">🏷️ Imprimir etiquetas</button><button class="botao botao-claro" id="lista-chaves-imp">Imprimir quadro de chaves</button></div>
+      <form class="bloco" id="form-chave" hidden>
+        <div class="campos">
+          <label>Número<input name="codigo" required></label>
+          <label class="largo">Imóvel<select name="imovel"></select></label>
+          <label>Cor do chaveiro<select name="cor"><option>vermelho</option><option>azul</option><option>verde</option><option>amarelo</option><option>laranja</option><option>roxo</option><option>preto</option><option>branco</option></select></label>
+          <label>Quantas chaves<input name="copias" type="number" min="1" value="1"></label>
+          <label>Onde fica<input name="local" placeholder="Ex.: quadro 1, gancho 5"></label>
+          <label class="largo">Descrição<input name="descricao" placeholder="Ex.: portão + porta da sala + cadeado"></label>
+        </div>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Guardar chave</button><button class="botao botao-claro" type="button" id="cancelar-chave">Cancelar</button></div>
+      </form>
+      <div class="bloco"><input id="busca-chave" class="busca-chave" placeholder="🔎 Procurar por número, imóvel, rua, cor ou com quem está"><table><thead><tr><th>Nº</th><th>Imóvel</th><th>Chaveiro</th><th>Situação</th><th></th></tr></thead><tbody id="tabela-chaves"></tbody></table></div>
+    </section>
+
+    <!-- Jurídico -->
+    <section id="aba-juridico">
+      <h1>Jurídico</h1>
+      <p class="sub">Contratos, prazos e minutas num lugar só. Os prazos dos aluguéis (fim e reajuste) e das exclusividades entram sozinhos.</p>
+      <div class="numeros" id="numeros-juridico"></div>
+      <h2 class="titulo-parte">⏳ Próximos prazos</h2>
+      <div id="lista-prazos"></div>
+      <h2 class="titulo-parte">📝 Minutas prontas</h2>
+      <div class="bloco">
+        <p class="sub" style="margin:0 0 12px">O painel preenche com os dados já cadastrados. Antes de imprimir, dá para mudar qualquer parte do texto.</p>
+        <div class="campos">
+          <label class="largo">Modelo<select id="minuta-modelo"><option value="locacao">Contrato de locação</option><option value="exclusividade">Autorização de venda com exclusividade</option><option value="entrega">Termo de entrega de chaves e vistoria</option><option value="notificacao">Notificação extrajudicial (atraso ou desocupação)</option></select></label>
+          <label class="largo">De quem<select id="minuta-ref"></select></label>
+        </div>
+        <div class="linha-botoes"><button class="botao botao-laranja" id="minuta-gerar">Gerar minuta</button></div>
+      </div>
+      <h2 class="titulo-parte">📁 Documentos</h2>
+      <div class="linha-botoes" style="margin:0 0 14px"><button class="botao botao-laranja" id="novo-doc">➕ Guardar documento</button></div>
+      <form class="bloco" id="form-doc" hidden>
+        <div class="campos">
+          <label class="largo">Tipo<select name="tipo"></select></label>
+          <label class="largo">Partes<input name="partes" placeholder="Ex.: João Silva e Maria Souza"></label>
+          <label class="largo">Imóvel<select name="imovel"></select></label>
+          <label>Assinado em<input name="assinado" type="date"></label>
+          <label>Vence em<input name="vence" type="date"></label>
+          <label>Situação<select name="situacao"></select></label>
+          <label class="largo">Link do arquivo (Google Drive, PDF)<input name="link" type="url" placeholder="https://..."></label>
+          <label class="todo">Observação<input name="obs"></label>
+        </div>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="submit">Guardar</button><button class="botao botao-claro" type="button" id="cancelar-doc">Cancelar</button></div>
+      </form>
+      <div class="bloco"><table><thead><tr><th>Documento</th><th>Situação</th><th>Datas</th><th></th></tr></thead><tbody id="tabela-docs"></tbody></table></div>
+    </section>
+
+    <!-- Backup -->
+    <section id="aba-backup">
+      <h1>Backup</h1>
+      <p class="sub">Três cópias de tudo (imóveis, clientes, contratos, chaves, documentos): uma neste aparelho, uma na nuvem todo dia e uma no pendrive ou HD do escritório todo dia. Os dados dos clientes vão trancados com a senha do escritório.</p>
+      <div class="numeros" id="numeros-backup"></div>
+      <div class="bloco">
+        <h3 style="margin-top:0">☁️ Na nuvem, todo dia</h3>
+        <p class="sub" id="bk-nuvem-status" style="margin:0 0 12px"></p>
+        <div class="linha-botoes"><button class="botao botao-laranja" id="bk-nuvem-agora">Fazer backup na nuvem agora</button></div>
+      </div>
+      <div class="bloco">
+        <h3 style="margin-top:0">💾 No pendrive ou HD, todo dia</h3>
+        <p class="sub" style="margin:0 0 12px">No computador do escritório: escolha a letra do pendrive ou do HD, baixe o robô e dê dois cliques nele uma vez. Todo dia, ao meio-dia, ele copia o backup da nuvem para lá e guarda os últimos 60 dias. Não precisa deixar o painel aberto.</p>
+        <div class="campos">
+          <label>Letra do pendrive / HD<select id="bk-letra"><option>D</option><option selected>E</option><option>F</option><option>G</option><option>H</option></select></label>
+          <label>Horário<input id="bk-hora" type="time" value="12:00"></label>
+          <label class="largo" style="align-self:end"><button class="botao botao-laranja" type="button" id="bk-robo">Baixar o robô de backup</button></label>
+        </div>
+      </div>
+      <div class="bloco">
+        <h3 style="margin-top:0">📥 Agora, neste aparelho</h3>
+        <div class="linha-botoes"><button class="botao botao-claro" id="bk-baixar">Baixar backup agora</button><label class="botao botao-claro" style="cursor:pointer">Restaurar de um backup<input type="file" id="bk-restaurar" accept=".json" hidden></label></div>
+      </div>
     </section>
 
     <!-- Contatos (leads) -->
@@ -383,6 +521,26 @@
             <button class="botao botao-claro" id="copiar">Copiar legenda</button>
             <button class="botao botao-claro" id="outra">Outro gancho</button>
             <button class="botao botao-whats" id="marcar">Marcar como postado</button>
+          </div>
+        </div>
+      </div>
+      <div class="bloco bloco-reels">
+        <h3 style="margin-top:0">🎬 Vídeo para os Reels <span class="selo-bonus">bônus</span></h3>
+        <p class="sub" style="margin:0 0 12px">Escolha o vídeo do imóvel que está selecionado acima. Ele vai para os Reels do Instagram e do Facebook com a legenda ao lado, e fica também na página do imóvel no site.</p>
+        <div class="reels-area">
+          <label class="reels-escolher" id="reels-escolher">
+            <input type="file" id="reels-arquivo" accept="video/*" hidden>
+            <video id="reels-previa" playsinline muted controls hidden></video>
+            <span id="reels-vazio">Toque para escolher o vídeo<br><small>em pé (vertical), de 3 segundos a 15 minutos, até 95 MB</small></span>
+          </label>
+          <div>
+            <p id="reels-info" class="sub" style="margin:0 0 10px">Nenhum vídeo escolhido.</p>
+            <label class="check"><input type="checkbox" id="reels-site" checked> Mostrar o vídeo também no site, na página do imóvel</label>
+            <div class="linha-botoes">
+              <button class="botao botao-laranja" id="reels-postar" disabled>🎬 Postar nos Reels</button>
+              <button class="botao botao-claro" id="reels-trocar" hidden>Trocar vídeo</button>
+            </div>
+            <p id="reels-status" class="sub" style="margin:8px 0 0"></p>
           </div>
         </div>
       </div>
@@ -438,7 +596,8 @@
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
 <script src="dados.js?v=6"></script>
 <script src="comum.js?v=7"></script>
-<script src="admin.js?v=8"></script>
-<script src="gestao.js?v=6"></script>
+<script src="admin.js?v=10"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="gestao.js?v=10"></script>
 </body>
 </html>
