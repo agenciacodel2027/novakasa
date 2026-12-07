@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato de Prestação de Serviços · Nova Kasa</title>
+<style>
+@page{size:A4;margin:20mm 22mm}
+body{font-family:Georgia,"Times New Roman",serif;font-size:11pt;line-height:1.55;color:#111}
+h1{font-size:14pt;text-align:center;margin:0 0 4mm;letter-spacing:.03em}
+.sub{text-align:center;font-size:10pt;color:#444;margin-bottom:8mm}
+h2{font-size:11pt;margin:6mm 0 2mm;text-transform:uppercase}
+p{margin:0 0 2.5mm;text-align:justify}
+.campo{display:inline-block;min-width:60mm;border-bottom:1px solid #000}
+.c2{min-width:30mm}
+table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;font-size:10.5pt}
+td{border:1px solid #999;padding:2mm 3mm}
+.ass{display:flex;justify-content:space-between;margin-top:22mm;gap:12mm}
+.ass div{flex:1;border-top:1px solid #000;padding-top:2mm;text-align:center;font-size:10pt}
+.check{font-family:Arial,sans-serif}
+</style></head><body>
+
+<h1>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h1>
+<p class="sub">Criação de portal imobiliário, painel de gestão e assessoria</p>
+
+<h2>Das partes</h2>
+<p><b>CONTRATADA:</b> <span class="campo" style="min-width:90mm">&nbsp;</span> (Agência), inscrita no CNPJ sob o nº 34.636.073/0001-96, com sede em Coromandel - MG, neste ato representada por Marcos Antônio Pereira de Oliveira, CPF nº <span class="campo c2">&nbsp;</span>.</p>
+<p><b>CONTRATANTE:</b> <span class="campo" style="min-width:90mm">&nbsp;</span> (Nova Kasa Imobiliária), inscrita no CNPJ/CPF sob o nº <span class="campo">&nbsp;</span>, com endereço em <span class="campo" style="min-width:90mm">&nbsp;</span>, Coromandel - MG, neste ato representada por Dayana Caetano, CPF nº <span class="campo c2">&nbsp;</span>.</p>
+<p>As partes acima têm, entre si, justo e contratado o seguinte:</p>
+
+<h2>Cláusula 1ª · Do objeto</h2>
+<p>A CONTRATADA prestará à CONTRATANTE os seguintes serviços:</p>
+<p>a) <b>Criação do portal imobiliário</b> (site) da Nova Kasa Imobiliária, com vitrine de imóveis, mapa, busca, simulador de financiamento, seção de negócios fechados e contato por WhatsApp;</p>
+<p>b) <b>Painel de controle e sistema básico de gestão</b>, para cadastrar, editar e retirar imóveis do site, acompanhar clientes, visitas e aluguéis;</p>
+<p>c) <b>Robô de postagem</b>, que monta a arte e a legenda dos imóveis para publicação nas redes sociais da CONTRATANTE;</p>
+<p>d) <b>Registro do domínio</b> .com.br em nome da CONTRATANTE;</p>
+<p>e) <b>Assessoria mensal</b>, conforme a Cláusula 4ª.</p>
+
+<h2>Cláusula 2ª · Do prazo de entrega</h2>
+<p>O portal será entregue em até <b>3 (três) dias úteis</b>, contados do pagamento da entrada e do envio, pela CONTRATANTE, das informações, fotos e dados dos imóveis necessários. Atrasos no envio desse material prorrogam o prazo pelo mesmo número de dias.</p>
+
+<h2>Cláusula 3ª · Do valor e da forma de pagamento</h2>
+<table>
+<tr><td>Criação do portal, painel e sistema de gestão</td><td><b>R$ 1.500,00</b></td></tr>
+<tr><td>Entrada, na assinatura deste contrato</td><td>R$ 1.000,00</td></tr>
+<tr><td>Restante, na entrega do portal</td><td>R$ 500,00</td></tr>
+<tr><td>Registro do domínio .com.br (taxa anual do Registro.br)</td><td>R$ 40,00</td></tr>
+</table>
+<p>A renovação anual do domínio é de responsabilidade da CONTRATANTE, com o apoio da CONTRATADA durante a vigência da assessoria.</p>
+
+<h2>Cláusula 4ª · Da assessoria mensal</h2>
+<p>Após a entrega do portal, a CONTRATADA prestará assessoria mensal no valor de <b>R$ 300,00 (trezentos reais) por mês</b>, pelo período escolhido abaixo:</p>
+<p class="check">( &nbsp; ) 6 (seis) meses, totalizando R$ 1.800,00 &nbsp;&nbsp;&nbsp;&nbsp; ( &nbsp; ) 12 (doze) meses, totalizando R$ 3.600,00</p>
+<p>A primeira mensalidade vence 30 (trinta) dias após a entrega do portal, e as demais no mesmo dia dos meses seguintes. A assessoria compreende: manter o portal no ar, ajustes e melhorias no site e no painel, e suporte à equipe da CONTRATANTE no uso do sistema.</p>
+<p>Não estão incluídos na assessoria: produção de vídeos, fotografias, impulsionamento pago nas redes sociais ou sistemas novos não descritos neste contrato, que poderão ser orçados à parte.</p>
+
+<h2>Cláusula 5ª · Das obrigações da contratante</h2>
+<p>Fornecer as informações, fotos e dados dos imóveis; manter atualizados os dados de cadastro; responder pela veracidade das informações publicadas; efetuar os pagamentos nas datas combinadas.</p>
+
+<h2>Cláusula 6ª · Das obrigações da contratada</h2>
+<p>Entregar os serviços no prazo; treinar a equipe da CONTRATANTE no uso do painel; manter sigilo sobre dados de clientes, proprietários e negócios da CONTRATANTE, tratando-os conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+<h2>Cláusula 7ª · Da propriedade</h2>
+<p>O domínio, a marca, os textos, as fotos e os dados dos imóveis e clientes pertencem à CONTRATANTE. Quitado o valor da criação, a CONTRATANTE tem o direito de uso do portal e do painel por tempo indeterminado.</p>
+
+<h2>Cláusula 8ª · Do atraso e da rescisão</h2>
+<p>O atraso no pagamento sujeita a parcela a multa de 2% (dois por cento) e juros de 1% (um por cento) ao mês. Qualquer das partes pode encerrar a assessoria mediante aviso por escrito com 30 (trinta) dias de antecedência, ficando devidas as mensalidades até a data do encerramento. A entrada não é devolvida se o trabalho já tiver sido iniciado.</p>
+
+<h2>Cláusula 9ª · Do foro</h2>
+<p>Fica eleito o foro da Comarca de Coromandel - MG para resolver qualquer questão deste contrato.</p>
+
+<p style="margin-top:6mm">E, por estarem de acordo, assinam este contrato em 2 (duas) vias de igual teor.</p>
+<p style="text-align:right;margin-top:4mm">Coromandel - MG, ____ de ______________ de 20___.</p>
+
+<div class="ass"><div>CONTRATADA<br>Agência · Marcos Antônio Pereira de Oliveira</div><div>CONTRATANTE<br>Nova Kasa Imobiliária · Dayana Caetano</div></div>
+<div class="ass" style="margin-top:16mm"><div>Testemunha 1 · CPF</div><div>Testemunha 2 · CPF</div></div>
+</body></html>

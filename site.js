@@ -11,8 +11,8 @@
   const baixou = i => i.precoAntigo && Number(i.precoAntigo) > Number(i.preco);
 
   // Contatos e marca
-  $("#logo-topo").innerHTML = NK.logo(56);
-  $("#logo-rodape").innerHTML = NK.logo(56);
+  $("#logo-topo").innerHTML = NK.logo(80);
+  $("#logo-rodape").innerHTML = NK.logo(80);
   if (C.amostra) $("#faixa-amostra").hidden = false;
   $("#whats-topo").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site.");
   $("#whats-quem").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com a equipe.");
@@ -61,21 +61,33 @@
   $("#copy").textContent = "© " + new Date().getFullYear() + " " + C.nome + (C.cidade ? " · " + C.cidade : "");
   if (C.frase) $("#texto-rodape").textContent = "Avaliação, venda e aluguel de imóveis" + (C.cidade ? " em " + C.cidade.replace("-", " - ") : "") + ". " + C.frase;
   if (C.cidade) document.querySelector(".abertura p").textContent = "Avaliação, venda e aluguel de imóveis em " + C.cidade.replace("-", " - ") + ". Conte o que você procura e a gente encontra com você.";
-  if (C.fotoEquipe) {
-    $("#abertura-foto").hidden = false; $(".abertura").classList.add("com-foto");
-    // Profundidade: as camadas acompanham o mouse de leve (só no computador)
-    const camadas = document.querySelectorAll(".abertura-pessoa .camada");
-    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-      let pedido = 0;
-      $(".abertura").addEventListener("mousemove", e => {
-        cancelAnimationFrame(pedido);
-        pedido = requestAnimationFrame(() => {
-          const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-          camadas.forEach(c => { const p = Number(c.dataset.prof); c.style.translate = `${-x * p}px ${-y * p * 0.6}px`; });
-        });
-      });
-      $(".abertura").addEventListener("mouseleave", () => camadas.forEach(c => c.style.translate = "0 0"));
-    }
+  // Carrossel de imóveis na abertura: os imóveis vão passando sozinhos
+  const naVitrine = imoveis.slice().sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0)).slice(0, 8);
+  if (naVitrine.length) {
+    $("#abertura-vitrine").hidden = false; $(".abertura").classList.add("com-vitrine");
+    const palco = $("#vitrine-palco"), pontos = $("#vitrine-pontos");
+    palco.innerHTML = naVitrine.map((i, n) => `
+      <a class="vitrine-slide${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" aria-label="${NK.esc(i.titulo)}">
+        <div class="vitrine-foto">${NK.imagem(i)}</div>
+        <div class="vitrine-info"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vitrine-preco">${NK.preco(i)}</span></div>
+      </a>`).join("");
+    pontos.innerHTML = naVitrine.map((_, n) => `<button type="button" class="${n ? "" : "ativo"}" aria-label="Imóvel ${n + 1}"></button>`).join("");
+    const slides = [...palco.children], bolinhas = [...pontos.children];
+    let atual = 0, timer = 0;
+    const ir = n => {
+      atual = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("ativo", k === atual));
+      bolinhas.forEach((b, k) => b.classList.toggle("ativo", k === atual));
+    };
+    const girar = () => { clearInterval(timer); if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => ir(atual + 1), 5000); };
+    bolinhas.forEach((b, k) => b.onclick = () => { ir(k); girar(); });
+    $("#vitrine-ant").onclick = () => { ir(atual - 1); girar(); };
+    $("#vitrine-prox").onclick = () => { ir(atual + 1); girar(); };
+    palco.addEventListener("click", e => { const a = e.target.closest(".vitrine-slide"); if (a) { e.preventDefault(); abrir(a.dataset.id); } });
+    $("#abertura-vitrine").addEventListener("mouseenter", () => clearInterval(timer));
+    $("#abertura-vitrine").addEventListener("mouseleave", girar);
+    if (slides.length < 2) $(".vitrine-controles").hidden = true;
+    girar();
   }
   if (C.premio) { $("#selo-premio").hidden = false; $("#selo-premio span").textContent = C.premio; }
   $("#creci").textContent = C.creci ? "CRECI " + C.creci : "";

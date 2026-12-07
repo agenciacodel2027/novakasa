@@ -508,3 +508,41 @@ a.cartao { color: inherit; text-decoration: none; }
   .abertura-pessoa .selo-flutua.s1 { left: -2%; top: auto; bottom: 24%; }
   .abertura-pessoa .selo-flutua.s2 { right: -2%; top: 10%; }
 }
+
+/* Carrossel de imóveis na abertura (no lugar da foto da Dayana, pedido de 07/12/2026) */
+.abertura.com-vitrine { min-height: 600px; padding: 96px 0 150px; }
+.abertura.com-vitrine::after { display: none; }
+.abertura.com-vitrine .abertura-grade { grid-template-columns: minmax(0, 520px); }
+.abertura-vitrine { position: absolute; right: max(3vw, calc((100vw - 1180px) / 2)); top: 56px; width: min(520px, 42vw); z-index: 1; animation: aparece 1s .2s both; }
+.vitrine-palco { position: relative; aspect-ratio: 16 / 11; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 70px rgba(6, 10, 40, .45); outline: 1px solid rgba(255,255,255,.22); outline-offset: 8px; }
+.vitrine-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; color: #fff; text-decoration: none; pointer-events: none; }
+.vitrine-slide.ativo { opacity: 1; pointer-events: auto; }
+.vitrine-foto, .vitrine-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vitrine-foto img { object-fit: cover; transform: scale(1.06); transition: transform 6s ease-out; }
+.vitrine-slide.ativo .vitrine-foto img { transform: scale(1); }
+.vitrine-foto .cena svg { width: 100%; height: 100%; }
+.vitrine-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12, 16, 48, .95) 0%, rgba(12, 16, 48, .8) 30%, rgba(12, 16, 48, 0) 58%); }
+.vitrine-info { position: absolute; left: 28px; right: 28px; bottom: 24px; z-index: 1; display: grid; gap: 4px; }
+.vitrine-selo { justify-self: start; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: #F7C88E; border-bottom: 1px solid rgba(247, 200, 142, .6); padding-bottom: 3px; margin-bottom: 6px; }
+.vitrine-info b { font-size: 1.25rem; line-height: 1.25; font-weight: 600; }
+.vitrine-local { font-size: .85rem; color: rgba(255,255,255,.75); }
+.vitrine-preco { font-size: 1rem; font-weight: 600; color: #fff; margin-top: 4px; letter-spacing: .01em; }
+.vitrine-controles { position: absolute; top: 18px; right: 18px; z-index: 2; display: flex; align-items: center; gap: 10px; background: rgba(12,16,48,.45); backdrop-filter: blur(6px); padding: 6px 8px; border-radius: 40px; }
+.vitrine-seta { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background .25s, border-color .25s; }
+.vitrine-seta:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+.vitrine-pontos { display: flex; gap: 8px; }
+.vitrine-pontos button { width: 22px; height: 2px; padding: 0; border: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: background .3s, width .3s; }
+.vitrine-pontos button.ativo { background: #F7941D; width: 36px; }
+@media (max-width: 1100px) {
+  .abertura.com-vitrine { min-height: 0; padding: 64px 0 120px; }
+  .abertura-vitrine { position: relative; right: auto; top: auto; width: min(620px, 90vw); margin: 36px auto 0; }
+  .vitrine-palco { outline-offset: 5px; aspect-ratio: 4 / 4.6; }
+  .vitrine-info { left: 20px; right: 20px; bottom: 18px; }
+  .vitrine-info b { font-size: 1.05rem; }
+}
+
+/* Marca maior no topo (pedido da Dayana, 07/12/2026) */
+.topo .envolve { height: 100px; }
+#logo-topo { display: flex; align-items: center; }
+#logo-topo .logo { height: 80px; width: auto; }
+@media (max-width: 860px) { .topo .envolve { height: 80px; } #logo-topo .logo { height: 60px; } }

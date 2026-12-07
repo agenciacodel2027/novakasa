@@ -309,7 +309,7 @@
 
     // Logo
     pilula(48, 48, 330, 164, 24, "#fff");
-    try { cobrir(await carregarImagem(svgParaSrc(NK.logo(70).replace('height="70"', 'width="636" height="288"'))), 64, 60, 298, 135); } catch (e) {}
+    try { cobrir(await carregarImagem(svgParaSrc(NK.logo(70).replace('height="70"', 'width="636" height="299"'))), 64, 60, 298, 140); } catch (e) {}
 
     // Selo venda/aluguel
     ctx.font = "800 34px Poppins, Arial";

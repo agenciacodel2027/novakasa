@@ -22,7 +22,7 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="estilo.css?v=13">
 </head>
 <body>
 <div class="faixa-amostra" id="faixa-amostra" hidden><b>Site de demonstração.</b> Imóveis reais do Instagram da Nova Kasa; os "negócios fechados" são ilustrativos. <a href="admin.html">Abrir o painel da imobiliária →</a></div>
@@ -55,13 +55,9 @@
         <p>Casas, apartamentos, lotes e chácaras para comprar ou alugar. Conte o que você procura e a gente encontra com você.</p>
       </div>
     </div>
-    <div class="abertura-pessoa" id="abertura-foto" hidden>
-      <div class="camada halo" data-prof="10"></div>
-      <svg class="camada telhado" data-prof="18" viewBox="0 0 400 300" aria-hidden="true"><path d="M20 290 V150 L200 20 L380 150 V290" fill="none" stroke="#F7941D" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/><g fill="none" stroke="#F7941D" stroke-width="8" opacity=".55"><rect x="290" y="170" width="56" height="56"/><path d="M318 170v56M290 198h56"/></g></svg>
-      <img class="camada pessoa" data-prof="5" src="fotos/dayana-recorte.webp" alt="Dayana Caetano, à frente da Nova Kasa Imobiliária" width="910" height="900" fetchpriority="high">
-      <div class="camada selo-flutua s1" data-prof="26"><span>🏆</span><div><b>Mérito Empresarial</b><small>Excelência em Imobiliária 2026</small></div></div>
-      <div class="camada selo-flutua s2" data-prof="32"><span>🔑</span><div><b>+5 anos</b><small>no mercado imobiliário</small></div></div>
-      <div class="assinatura"><b>Dayana Caetano</b><small>Nova Kasa Imobiliária</small></div>
+    <div class="abertura-vitrine" id="abertura-vitrine" hidden aria-roledescription="carrossel" aria-label="Imóveis em destaque">
+      <div class="vitrine-palco" id="vitrine-palco"></div>
+      <div class="vitrine-controles"><button type="button" class="vitrine-seta" id="vitrine-ant" aria-label="Imóvel anterior">‹</button><div class="vitrine-pontos" id="vitrine-pontos"></div><button type="button" class="vitrine-seta" id="vitrine-prox" aria-label="Próximo imóvel">›</button></div>
     </div>
   </section>
 
@@ -266,8 +262,8 @@
 
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
 <script defer src="dados.js?v=6"></script>
-<script defer src="comum.js?v=6"></script>
-<script defer src="site.js?v=6"></script>
+<script defer src="comum.js?v=7"></script>
+<script defer src="site.js?v=8"></script>
 <script defer src="temas.js?v=7"></script>
 <script defer src="robo.js?v=6"></script>
 </body>

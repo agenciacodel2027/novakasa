@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta Nova Kasa · Agência</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:297mm 167mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#0B1324;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:167mm;position:relative;overflow:hidden;page-break-after:always;background:#F6F7FB;padding:13mm 15mm}
+h1,h2,h3,.num{font-family:Sora,sans-serif}
+.tag{font:600 8.5pt Inter;letter-spacing:.14em;text-transform:uppercase;color:#2F6BFF;margin-bottom:3mm}
+h2{font-size:22pt;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+h2 em{font-style:normal;color:#2F6BFF}
+p.lead{font-size:11pt;color:#4A5468;line-height:1.5;margin-top:3mm;max-width:120mm}
+.rod{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#8A93A6}
+.rod b{color:#0B1E3F}
+.shot{border-radius:3mm;box-shadow:0 3mm 9mm rgba(11,30,63,.18);display:block;width:100%;border:.4mm solid #E3E7F0}
+/* capa */
+.capa{background:#0B1E3F;color:#fff;padding:0}
+.capa .esq{position:absolute;left:15mm;top:14mm;width:125mm}
+.capa .logo{width:24mm;height:24mm}
+.capa h1{font-size:30pt;line-height:1.05;font-weight:800;margin-top:14mm;letter-spacing:-.02em}
+.capa h1 span{color:#5B9BFF}
+.capa .sub{font-size:12pt;color:#C9D4EA;margin-top:5mm;line-height:1.5}
+.capa .para{margin-top:9mm;font-size:9pt;color:#9FB0D0;letter-spacing:.1em;text-transform:uppercase}
+.capa .para b{display:block;font:700 14pt Sora;color:#fff;letter-spacing:0;text-transform:none;margin-top:1.5mm}
+.capa .dir{position:absolute;right:-12mm;top:16mm;width:160mm;transform:rotate(-3deg)}
+.onda{position:absolute;left:0;right:0;bottom:0;height:22mm}
+/* pilares */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:8mm}
+.card{background:#fff;border-radius:4mm;padding:6mm;border:.3mm solid #E3E7F0}
+.card .ic{width:11mm;height:11mm;border-radius:3mm;background:#2F6BFF;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12pt Sora;margin-bottom:4mm}
+.card:nth-child(2) .ic{background:#7C4DFF}.card:nth-child(3) .ic{background:#F28C28}
+.card h3{font-size:12.5pt;margin-bottom:2mm}
+.card p{font-size:9.5pt;color:#4A5468;line-height:1.5}
+.fluxo{margin-top:7mm;background:#0B1E3F;color:#fff;border-radius:4mm;padding:5mm 7mm;display:flex;align-items:center;justify-content:space-between;font:600 10.5pt Sora}
+.fluxo i{font-style:normal;color:#5B9BFF;font-size:14pt}
+/* telas */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:6mm}
+.lado{display:grid;grid-template-columns:88mm 1fr;gap:9mm;align-items:center;height:100%}
+ul.lista{list-style:none;margin-top:5mm}
+ul.lista li{font-size:10pt;line-height:1.45;color:#2A3346;padding-left:6mm;position:relative;margin-bottom:2.6mm}
+ul.lista li:before{content:"";position:absolute;left:0;top:1.6mm;width:2.4mm;height:2.4mm;border-radius:50%;background:#2F6BFF}
+ul.lista b{color:#0B1324}
+.legenda{font-size:8pt;color:#8A93A6;margin-top:2mm;text-align:center}
+.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:6mm}
+/* preço */
+.precos{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6mm;margin-top:7mm}
+.pr{background:#fff;border-radius:4mm;padding:6mm;border:.3mm solid #E3E7F0;position:relative}
+.pr.dest{background:#0B1E3F;color:#fff;border:none}
+.pr .t{font:600 8.5pt Inter;letter-spacing:.12em;text-transform:uppercase;color:#2F6BFF}
+.pr.dest .t{color:#8FB6FF}
+.pr .num{font-size:26pt;font-weight:800;margin:3mm 0 1mm}
+.pr .num small{font-size:11pt;font-weight:600}
+.pr .q{font-size:9pt;color:#4A5468;line-height:1.5}
+.pr.dest .q{color:#C9D4EA}
+.pr ul{list-style:none;margin-top:3mm}
+.pr li{font-size:9pt;line-height:1.4;margin-bottom:1.6mm;padding-left:4.5mm;position:relative}
+.pr li:before{content:"✓";position:absolute;left:0;color:#22A06B;font-weight:700}
+.pr.dest li:before{color:#5BE3A4}
+.selo{position:absolute;top:-3mm;right:5mm;background:#F28C28;color:#fff;font:700 7.5pt Sora;padding:1.2mm 3mm;border-radius:10mm}
+.resumo{margin-top:6mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.res{background:#EAF0FF;border-radius:4mm;padding:4.5mm 6mm;font-size:10pt;color:#2A3346;line-height:1.55}
+.res b{font-family:Sora;color:#0B1E3F}
+/* fim */
+.fim{background:#0B1E3F;color:#fff}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:8mm}
+.passo{background:rgba(255,255,255,.07);border-radius:4mm;padding:5mm;border:.3mm solid rgba(255,255,255,.12)}
+.passo .num{font-size:20pt;color:#5B9BFF;font-weight:800}
+.passo p{font-size:9.5pt;color:#C9D4EA;line-height:1.5;margin-top:2mm}
+.passo b{color:#fff;font-family:Sora;font-size:10.5pt;display:block}
+.contato{margin-top:9mm;display:flex;gap:10mm;align-items:center}
+.contato div{font-size:10pt;color:#C9D4EA}
+.contato b{display:block;font:700 13pt Sora;color:#fff}
+</style></head><body>
+
+<!-- 1 CAPA -->
+<section class="pg capa">
+  <div class="esq">
+    <img class="logo" src="logo.svg">
+    <h1>Seu portal de imóveis, seu sistema e suas redes <span>trabalhando juntos.</span></h1>
+    <p class="sub">Site com painel de controle e sistema de gestão feitos sob medida para a Nova Kasa Imobiliária.</p>
+    <p class="para">Proposta preparada para<b>Dayana Caetano · Nova Kasa Imobiliária</b></p>
+  </div>
+  <img class="dir shot" src="telas/s-hero.jpg">
+  <svg class="onda" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 40 C 250 0, 500 80, 1000 25 L1000 80 L0 80Z" fill="#1D4ED8"/><path d="M0 60 C 300 25, 600 90, 1000 50 L1000 80 L0 80Z" fill="#2F8BFF"/></svg>
+  <div class="rod" style="color:#cfe0ff;bottom:5mm"><span>Agência · Coromandel - MG · desde 2019</span><span>Proposta comercial · dezembro de 2026</span></div>
+</section>
+
+<!-- 2 COMO FUNCIONA -->
+<section class="pg">
+  <p class="tag">Como funciona</p>
+  <h2>Você cadastra o imóvel <em>uma vez só.</em><br>O resto acontece sozinho.</h2>
+  <div class="tres">
+    <div class="card"><div class="ic">1</div><h3>Site próprio da Nova Kasa</h3><p>Vitrine de imóveis com mapa de Coromandel, busca, fotos, vídeos, simulador de financiamento e botão direto para o seu WhatsApp.</p></div>
+    <div class="card"><div class="ic">2</div><h3>Painel de controle</h3><p>Pelo celular ou computador: cadastra, edita, marca como vendido ou alugado. O site se atualiza na hora, sem depender de ninguém.</p></div>
+    <div class="card"><div class="ic">3</div><h3>Direto para as redes</h3><p>O robô de postagem monta a arte do feed e a legenda com gancho e hashtags. Com um toque, o imóvel vai para o Instagram.</p></div>
+  </div>
+  <div class="fluxo"><span>Cadastrou no painel</span><i>→</i><span>Apareceu no site</span><i>→</i><span>Arte e legenda prontas</span><i>→</i><span>Publicado nas redes</span><i>→</i><span>Cliente chama no WhatsApp</span></div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>02</span></div>
+</section>
+
+<!-- 3 SITE 1 -->
+<section class="pg">
+  <div class="lado">
+    <div>
+      <p class="tag">O site</p>
+      <h2>Uma vitrine com a <em>cara da Nova Kasa</em></h2>
+      <ul class="lista">
+        <li><b>Mapa de Coromandel</b> com cada imóvel no seu endereço: o cliente toca no pino e vê as fotos.</li>
+        <li><b>Busca</b> por compra ou aluguel, tipo, bairro, valor e número de quartos.</li>
+        <li><b>Prêmios e credibilidade</b> em destaque: Mérito Empresarial 2026 e mais de 5 anos de mercado.</li>
+        <li>Abre bem no <b>celular</b>, que é onde o cliente procura imóvel.</li>
+      </ul>
+    </div>
+    <div><img class="shot" src="telas/s-mapa.jpg"><p class="legenda">Mapa interativo com os imóveis da Nova Kasa</p></div>
+  </div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>03</span></div>
+</section>
+
+<!-- 4 SITE 2 -->
+<section class="pg">
+  <p class="tag">O site · recursos que vendem</p>
+  <h2>Tudo que ajuda o cliente <em>a decidir mais rápido</em></h2>
+  <div class="tri">
+    <div><img class="shot" src="telas/s-imoveis.jpg"><p class="legenda"><b>Imóveis em destaque</b> com filtros, favoritos e link para compartilhar</p></div>
+    <div><img class="shot" src="telas/s-fechados.jpg"><p class="legenda"><b>Negócios fechados</b> com carimbo Vendido e Alugado: prova de que a Nova Kasa entrega</p></div>
+    <div><img class="shot" src="telas/s-simulador.jpg"><p class="legenda"><b>Simulador de financiamento</b> que leva o cliente direto para o seu atendimento</p></div>
+  </div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>04</span></div>
+</section>
+
+<!-- 5 PAINEL -->
+<section class="pg">
+  <p class="tag">O painel de controle</p>
+  <h2>Abriu o painel, <em>já sabe o que fazer hoje</em></h2>
+  <div class="duas">
+    <div><img class="shot" src="telas/p-hoje.jpg"><p class="legenda"><b>Hoje:</b> visitas do dia, clientes para retornar, aluguéis vencendo e imóveis ainda não postados</p></div>
+    <div><img class="shot" src="telas/p-form.jpg"><p class="legenda"><b>Cadastrar imóvel:</b> o painel escreve o anúncio e acha o endereço no mapa sozinho</p></div>
+  </div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>05</span></div>
+</section>
+
+<!-- 6 GESTAO -->
+<section class="pg">
+  <p class="tag">O sistema de gestão</p>
+  <h2>Clientes, visitas e aluguéis <em>num lugar só</em></h2>
+  <div class="tri">
+    <div><img class="shot" src="telas/p-lista.jpg"><p class="legenda"><b>Imóveis:</b> vendeu ou alugou? Muda a situação e ele vira carimbo no site</p></div>
+    <div><img class="shot" src="telas/p-clientes.jpg"><p class="legenda"><b>Clientes:</b> funil de atendimento e os imóveis que combinam com cada um</p></div>
+    <div><img class="shot" src="telas/p-alugueis.jpg"><p class="legenda"><b>Aluguéis:</b> vencimento, cobrança, repasse ao proprietário e reajuste</p></div>
+  </div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>06</span></div>
+</section>
+
+<!-- 7 ROBO -->
+<section class="pg">
+  <div class="lado" style="grid-template-columns:1fr 128mm">
+    <div>
+      <p class="tag">Robô de postagem</p>
+      <h2>Cadastrou, <em>já tem post pronto</em> para as redes</h2>
+      <ul class="lista">
+        <li>Monta a <b>arte do feed</b> (1080 × 1350) com a marca, o preço e o seu WhatsApp.</li>
+        <li>Escreve a <b>legenda com gancho</b>, os detalhes do imóvel e as hashtags.</li>
+        <li><b>Publicar no Instagram</b> com um toque, ou baixar a arte.</li>
+        <li>Vendeu? Gera também a arte de <b>“Vendido”</b> para mostrar resultado.</li>
+        <li>Fila de postagem: o painel avisa o que <b>ainda não foi postado</b>.</li>
+      </ul>
+    </div>
+    <div><img class="shot" src="telas/p-robo.jpg"></div>
+  </div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>07</span></div>
+</section>
+
+<!-- 8 INVESTIMENTO -->
+<section class="pg">
+  <p class="tag">Investimento</p>
+  <h2>Proposta comercial</h2>
+  <div class="precos">
+    <div class="pr">
+      <p class="t">Site + sistema</p>
+      <p class="num">R$ 1.500</p>
+      <p class="q">Pagamento único, para a criação e a entrega.</p>
+      <ul><li>Site completo com mapa, busca e simulador</li><li>Painel de controle e sistema de gestão</li><li>Robô de postagem para as redes</li><li>Mais <b>R$ 40</b> de registro do domínio .com.br (taxa anual do Registro.br)</li></ul>
+    </div>
+    <div class="pr">
+      <p class="t">Assessoria · 6 meses</p>
+      <p class="num">R$ 300<small>/mês</small></p>
+      <p class="q">6 parcelas mensais · R$ 1.800 no período.</p>
+      <ul><li>Site sempre no ar e atualizado</li><li>Ajustes e melhorias no site e no painel</li><li>Suporte para a equipe usar o sistema</li></ul>
+    </div>
+    <div class="pr dest">
+      <span class="selo">Mais acompanhamento</span>
+      <p class="t">Assessoria · 12 meses</p>
+      <p class="num">R$ 300<small>/mês</small></p>
+      <p class="q">12 parcelas mensais · R$ 3.600 no período.</p>
+      <ul><li>Tudo da assessoria de 6 meses</li><li>Um ano inteiro de acompanhamento</li><li>A Nova Kasa cresce com o sistema por perto</li></ul>
+    </div>
+  </div>
+  <div class="resumo">
+    <div class="res"><b>Forma de pagamento:</b> R$ 1.000 de entrada e o restante (R$ 500) na entrega do portal. Mais R$ 40 do registro do domínio. A assessoria começa depois da entrega: R$ 300 por mês, por 6 ou 12 meses.</div>
+    <div class="res"><b>Prazo:</b> o portal fica pronto em <b>3 dias</b> depois da entrada e do envio dos imóveis e fotos.</div>
+  </div>
+  <div class="rod"><span><b>Agência</b> · Proposta Nova Kasa Imobiliária</span><span>08</span></div>
+</section>
+
+<!-- 9 FIM -->
+<section class="pg fim">
+  <p class="tag" style="color:#8FB6FF">Próximos passos</p>
+  <h2 style="color:#fff">Do “sim” ao site no ar</h2>
+  <div class="passos">
+    <div class="passo"><span class="num">01</span><b>Aprovação</b><p>Entrada de R$ 1.000 e escolha da assessoria de 6 ou 12 meses.</p></div>
+    <div class="passo"><span class="num">02</span><b>Domínio</b><p>Registro do endereço .com.br da Nova Kasa.</p></div>
+    <div class="passo"><span class="num">03</span><b>Seus imóveis</b><p>Cadastro dos imóveis reais, fotos e dados da imobiliária.</p></div>
+    <div class="passo"><span class="num">04</span><b>No ar em 3 dias</b><p>Entrega do portal, treinamento rápido da equipe e o restante do pagamento.</p></div>
+  </div>
+  <div class="contato">
+    <img src="logo.svg" style="width:20mm;height:20mm">
+    <div>WhatsApp<b>(34) 99721-1050</b></div>
+    <div>Site<b>agenciacoro.com.br</b></div>
+    <div>Instagram<b>@agenciacoro</b></div>
+  </div>
+  <svg class="onda" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 40 C 250 0, 500 80, 1000 25 L1000 80 L0 80Z" fill="#1D4ED8"/><path d="M0 60 C 300 25, 600 90, 1000 50 L1000 80 L0 80Z" fill="#2F8BFF"/></svg>
+  <div class="rod" style="color:#cfe0ff;bottom:5mm"><span>Agência Publicitária · CNPJ 34.636.073/0001-96</span><span>Coromandel - MG</span></div>
+</section>
+</body></html>

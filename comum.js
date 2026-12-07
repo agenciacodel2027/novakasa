@@ -107,16 +107,17 @@
     },
 
     logo(altura) {
-      // Redesenho da logo da Nova Kasa: o telhado laranja vira a primeira perna do N.
-      return `<svg class="logo" height="${altura || 44}" viewBox="0 0 530 240" xmlns="http://www.w3.org/2000/svg" aria-label="Nova Kasa Imobiliária">
-        <path d="M282 222 H34 Q12 222 12 200 V122 Q12 112 19 104 L96 16" fill="none" stroke="#F7941D" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M90 8 H118 L200 112 V128 Z" fill="#2B3A9A"/>
-        <rect x="195" y="10" width="6" height="118" fill="#2B3A9A"/>
-        <g fill="none" stroke="#F7941D" stroke-width="7"><rect x="66" y="92" width="76" height="72"/><path d="M104 92 V164 M66 128 H142"/></g>
-        <text x="206" y="122" textLength="300" lengthAdjust="spacingAndGlyphs" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="150" fill="#2B3A9A">ova</text>
-        <path d="M184 128 H191 V208 H184 Z M191 168 L236 128 H250 L204 168 L252 208 H236 Z" fill="#2B3A9A"/>
-        <text x="248" y="206" textLength="270" lengthAdjust="spacingAndGlyphs" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="118" fill="#2B3A9A">asa</text>
-        <text x="296" y="232" textLength="226" lengthAdjust="spacing" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="19" fill="#2B3A9A">IMOBILIÁRIA</text></svg>`;
+      // Marca da Nova Kasa redesenhada a partir da arte oficial (07/12/2026): casa laranja, N que vira o K, "ova", "asa" e IMOBILIÁRIA.
+      return `<svg class="logo" height="${altura || 44}" viewBox="0 0 2000 940" xmlns="http://www.w3.org/2000/svg" aria-label="Nova Kasa Imobiliária">
+        <path d="M1050 838 H168 Q92 838 92 762 V418 Q92 386 116 362 L412 92" fill="none" stroke="#F15A22" stroke-width="86" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="none" stroke="#F15A22" stroke-width="13"><rect x="332" y="460" width="228" height="220"/><path d="M438 460 V680 M332 562 H560"/></g>
+        <path d="M414 116 Q416 72 456 72 Q478 72 500 96 L708 318 V470 L498 246 L490 452 H404 Z" fill="#2E3192"/>
+        <rect x="708" y="62" width="86" height="703" fill="#2E3192"/>
+        <path d="M794 548 L948 470 L990 470 L794 596 Z" fill="#2E3192"/>
+        <path d="M820 600 L898 566 L1058 765 H952 Z" fill="#2E3192"/>
+        <text x="812" y="470" textLength="1062" lengthAdjust="spacingAndGlyphs" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="600" fill="#2E3192">ova</text>
+        <text x="1040" y="757" textLength="838" lengthAdjust="spacingAndGlyphs" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="500" fill="#2E3192">asa</text>
+        <text x="1118" y="850" textLength="736" lengthAdjust="spacing" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="92" fill="#2E3192">IMOBILIÁRIA</text></svg>`;
     }
   };
 
