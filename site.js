@@ -68,7 +68,23 @@
   if (C.cidade) document.querySelector(".abertura p").textContent = "Avaliação, venda e aluguel de imóveis em " + C.cidade.replace("-", " - ") + ". Conte o que você procura e a gente encontra com você.";
   // Carrossel de imóveis na abertura: os imóveis vão passando sozinhos
   const naVitrine = imoveis.slice().sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0)).slice(0, 8);
-  if (naVitrine.length) {
+  // Capa com a foto da Dayana (a pedido dela). O carrossel só aparece se a página tiver #abertura-vitrine.
+  if ($("#abertura-foto")) {
+    $("#abertura-foto").hidden = false; $(".abertura").classList.add("com-foto");
+    const camadas = document.querySelectorAll(".abertura-pessoa .camada");
+    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+      let pedido = 0;
+      $(".abertura").addEventListener("mousemove", e => {
+        cancelAnimationFrame(pedido);
+        pedido = requestAnimationFrame(() => {
+          const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+          camadas.forEach(c => { const p = Number(c.dataset.prof); c.style.translate = `${-x * p}px ${-y * p * 0.6}px`; });
+        });
+      });
+      $(".abertura").addEventListener("mouseleave", () => camadas.forEach(c => c.style.translate = "0 0"));
+    }
+  }
+  if (naVitrine.length && $("#abertura-vitrine")) {
     $("#abertura-vitrine").hidden = false; $(".abertura").classList.add("com-vitrine");
     const palco = $("#vitrine-palco"), pontos = $("#vitrine-pontos");
     // Fundo: fotos de casas em alta qualidade (ilustrativas, Unsplash). O cartão mostra o imóvel real da Nova Kasa.
