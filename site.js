@@ -74,10 +74,21 @@
     // Fundo: fotos de casas em alta qualidade (ilustrativas, Unsplash). O cartão mostra o imóvel real da Nova Kasa.
     const FUNDOS = (C.fundosAbertura && C.fundosAbertura.length ? C.fundosAbertura : ["photo-1600596542815-ffad4c1539a9", "photo-1600585154340-be6161a56a0c", "photo-1613490493576-7fde63acd811", "photo-1600607687939-ce8a6c25118c"])
       .map(f => f.startsWith("photo-") ? "https://images.unsplash.com/" + f + "?w=1920&q=75&auto=format&fit=crop" : f);
+    // Fotos ilustrativas bonitas no carrossel, pelo tipo do imóvel (as fotos reais ficam na página do imóvel)
+    const ILUSTRA = {
+      casa: ["photo-1564013799919-ab600027ffc6", "photo-1568605114967-8130f3a36994", "photo-1512917774080-9991f1c4c750", "photo-1570129477492-45c003edd2be", "photo-1580587771525-78b9dba3b914", "photo-1600047509807-ba8f99d2cdde", "photo-1605276374104-dee2a0ed3cd6"],
+      apartamento: ["photo-1545324418-cc1a3fa10c00", "photo-1502672260266-1c1ef2d93688", "photo-1600566753190-17f0baa2a6c3"],
+      comercial: ["photo-1497366216548-37526070297c", "photo-1497366811353-6870744d04b2"],
+      terreno: ["photo-1500382017468-9049fed747ef"], rural: ["photo-1416331108676-a22ccb276e35", "photo-1500382017468-9049fed747ef"]
+    };
+    const usados = {};
+    const fotoBonita = i => { const lista = ILUSTRA[i.tipo] || ILUSTRA.casa, k = usados[i.tipo] = (usados[i.tipo] ?? -1) + 1;
+      return `<img src="https://images.unsplash.com/${lista[k % lista.length]}?w=900&q=75&auto=format&fit=crop" alt="Foto ilustrativa" loading="lazy">`; };
+    const fotoDe = {}; naVitrine.forEach(i => fotoDe[i.id] = fotoBonita(i));
     palco.innerHTML = naVitrine.map((i, n) => `
       <a class="vitrine-slide${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" aria-label="${NK.esc(i.titulo)}">
         <div class="vitrine-foto"><img src="${NK.esc(FUNDOS[n % FUNDOS.length])}" alt="" ${n ? 'loading="lazy"' : 'fetchpriority="high"'}></div>
-        <div class="vitrine-info"><span class="vitrine-mini">${NK.imagem(i)}</span><span class="vitrine-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vitrine-preco">${NK.preco(i)}</span></span></div>
+        <div class="vitrine-info"><span class="vitrine-mini">${fotoDe[i.id]}</span><span class="vitrine-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vitrine-preco">${NK.preco(i)}</span></span></div>
       </a>`).join("");
     pontos.innerHTML = naVitrine.map((_, n) => `<button type="button" class="${n ? "" : "ativo"}" aria-label="Imóvel ${n + 1}"></button>`).join("");
     const slides = [...palco.children], bolinhas = [...pontos.children];
@@ -93,7 +104,7 @@
     const skin = new URLSearchParams(location.search).get("vitrine") || C.layoutVitrine || "vidro";
     const abert = $(".abertura"); abert.classList.add("skin-" + skin);
     const cartao = (i, n, cls) => `<a class="${cls}${n ? "" : " ativo"}" href="#imovel-${NK.esc(i.id)}" data-id="${NK.esc(i.id)}" data-n="${n}">
-        <span class="vc-foto">${NK.imagem(i)}</span><span class="vc-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vc-preco">${NK.preco(i)}</span></span></a>`;
+        <span class="vc-foto">${fotoDe[i.id]}</span><span class="vc-txt"><span class="vitrine-selo">${NK.selo(i)}</span><b>${NK.esc(i.titulo)}</b><span class="vitrine-local">${NK.esc(i.bairro || "")}</span><span class="vc-preco">${NK.preco(i)}</span></span></a>`;
     if (skin === "faixa" || skin === "lateral") {
       const box = document.createElement("div"); box.className = "vitrine-" + skin;
       box.innerHTML = (skin === "lateral" ? '<span class="vl-titulo">Imóveis em destaque</span>' : "") + naVitrine.map((i, n) => cartao(i, n, "vc")).join("");
