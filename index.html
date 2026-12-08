@@ -20,7 +20,7 @@
     }
   })();
 </script>
-<link rel="stylesheet" href="estilo.css?v=34">
+<link rel="stylesheet" href="estilo.css?v=35">
 </head>
 <body>
 <div class="faixa-amostra" id="faixa-amostra" hidden><b>Site de demonstração.</b> Imóveis reais do Instagram da Nova Kasa; os "negócios fechados" são ilustrativos. <a href="admin.html">Abrir o painel da imobiliária →</a></div>
@@ -119,6 +119,7 @@
       <div class="me-avise">
         <div><b>Não achou o que procura?</b><span>Diga o que você quer e a Nova Kasa avisa no WhatsApp quando chegar um imóvel assim.</span></div>
         <form id="form-avise"><input name="pedido" required placeholder="Ex.: casa 3 quartos no Centro até 400 mil"><button class="botao botao-laranja">Me avise</button></form>
+        <small class="aviso-lgpd">Ao enviar, você concorda que a Nova Kasa use o seu contato para te avisar de imóveis. <a href="privacidade.html">Privacidade</a></small>
       </div>
     </div>
   </section>
@@ -241,9 +242,15 @@
         <div class="redes redes-rodape" id="redes-rodape"></div>
       </div>
     </div>
-    <div class="final"><span id="copy"></span><span id="empresa"></span><span id="creci"></span></div>
+    <div class="final"><span id="copy"></span><span id="empresa"></span><span id="creci"></span><a href="privacidade.html">Política de Privacidade (LGPD)</a></div>
   </div>
 </footer>
+
+
+<div class="aviso-privacidade" id="aviso-privacidade" hidden>
+  <p>Este site não usa cookies de rastreamento. Guardamos só os seus favoritos no seu aparelho. <a href="privacidade.html">Política de Privacidade</a></p>
+  <button type="button" id="aviso-ok">Entendi</button>
+</div>
 
 <div class="janela" id="janela" role="dialog" aria-modal="true">
   <div class="caixa" id="janela-caixa"></div>
@@ -267,7 +274,7 @@
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
 <script defer src="dados.js?v=8"></script>
 <script defer src="comum.js?v=7"></script>
-<script defer src="site.js?v=20"></script>
+<script defer src="site.js?v=21"></script>
 <script defer src="temas.js?v=7"></script>
 <script defer src="robo.js?v=6"></script>
 </body>

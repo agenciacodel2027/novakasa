@@ -424,3 +424,10 @@
 
 // Guarda uma cópia do site no aparelho para abrir mesmo sem internet
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// Aviso de privacidade (LGPD): aparece uma vez por aparelho
+try {
+  if (!localStorage.getItem("novakasa_aviso_privacidade")) {
+    const av = document.getElementById("aviso-privacidade");
+    if (av) { av.hidden = false; document.getElementById("aviso-ok").onclick = () => { localStorage.setItem("novakasa_aviso_privacidade", "1"); av.hidden = true; }; }
+  }
+} catch (e) {}
