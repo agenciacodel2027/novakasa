@@ -34,7 +34,7 @@
       html.classList.add("tema-" + id);
       if (!fonte) {
         const l = document.createElement("link"); l.rel = "stylesheet";
-        l.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap";
+        l.href = "vendor/fontes/fontes.css";
         document.head.appendChild(l); fonte = true;
       }
     }

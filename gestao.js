@@ -84,9 +84,7 @@
     $("#numeros-hoje").innerHTML = `
       <div><b>${disp.length}</b><span>imóveis no site</span></div>
       <div><b>${G.clientes.filter(ativo).length}</b><span>clientes em atendimento</span></div>
-      <div><b>${visitasHoje.length}</b><span>visitas hoje</span></div>
-      <div class="destaque-fechados"><b>${fechadosMes}</b><span>negócios no mês</span></div>
-      <div><b>${dinheiro(contratos.reduce((s, k) => s + k.valor * (k.taxa || 0) / 100, 0))}</b><span>taxa de adm. por mês</span></div>`;
+      <div class="destaque-fechados"><b>${fechadosMes}</b><span>negócios no mês</span></div>`;
 
     const S = [];
     const add = (nivel, ic, titulo, texto, botao) => S.push({ nivel, ic, titulo, texto, botao });
@@ -130,11 +128,14 @@
     S.sort((a, b) => ordem[a.nivel] - ordem[b.nivel]);
     acoesHoje = S.map(s => s.botao);
     $("#sugestoes").innerHTML = S.map((s, n) => `
-      <div class="sugestao ${s.nivel}"><span class="ic">${s.ic}</span><div><b>${esc(s.titulo)}</b><small>${esc(s.texto || "")}</small></div>
-      ${s.botao ? (s.botao.href ? `<a class="botao botao-claro" target="_blank" rel="noopener" href="${s.botao.href}">${s.botao.rotulo}</a>` : `<button class="botao botao-claro" data-sug="${n}">${s.botao.rotulo}</button>`) : ""}</div>`).join("") + raioX();
+      <div class="sugestao ${s.nivel}${n >= 3 ? " escondida" : ""}"><span class="ic">${s.ic}</span><div><b>${esc(s.titulo)}</b><small>${esc(s.texto || "")}</small></div>
+      ${s.botao ? (s.botao.href ? `<a class="botao botao-claro" target="_blank" rel="noopener" href="${s.botao.href}">${s.botao.rotulo}</a>` : `<button class="botao botao-claro" data-sug="${n}">${s.botao.rotulo}</button>`) : ""}</div>`).join("")
+      + `<button type="button" class="hoje-mais" id="hoje-mais">${S.length > 3 ? "Ver mais " + (S.length - 3) + " aviso(s) e o resumo" : "Ver o resumo"}</button>`
+      + raioX().replace('<h2 ', '<h2 class="escondida" ').replace('class="raio-x"', 'class="raio-x escondida"');
   }
   let acoesHoje = [];
   $("#sugestoes").addEventListener("click", e => {
+    if (e.target.closest("#hoje-mais")) { $("#sugestoes").querySelectorAll(".escondida").forEach(x => x.classList.remove("escondida")); e.target.closest("#hoje-mais").remove(); return; }
     const b = e.target.closest("[data-sug]"); if (!b) return;
     const a = acoesHoje[b.dataset.sug]; if (!a) return;
     if (a.aba) P.irPara(a.aba); else if (a.editar) P.editar(a.editar); else if (a.acao) a.acao();

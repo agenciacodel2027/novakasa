@@ -421,3 +421,6 @@
   const alvo = location.hash.match(/^#imovel-(.+)$/);
   if (alvo) setTimeout(() => abrir(alvo[1]), 300);
 })();
+
+// Guarda uma cópia do site no aparelho para abrir mesmo sem internet
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});

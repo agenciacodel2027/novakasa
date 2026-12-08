@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova Kasa Imobiliária — casas, apartamentos, lotes e chácaras</title>
 <meta name="description" content="Imóveis para comprar e alugar com a Nova Kasa Imobiliária. Atendimento pelo WhatsApp (34) 99960-5131.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link href="vendor/fontes/fontes.css" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script defer src="vendor/leaflet/leaflet.js"></script>
 <link rel="preload" as="image" href="fotos/dayana-recorte.webp" fetchpriority="high">
 <script>
   // Visual escolhido (?tema=elegante | premium | original), guardado neste aparelho. Aplica antes de desenhar, sem piscar.
@@ -18,7 +16,7 @@
     if (q) localStorage.setItem("novakasa_tema", q);
     if (t === "elegante" || t === "premium") {
       document.documentElement.classList.add("tema-" + t);
-      document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap">');
+      document.write('<link rel="stylesheet" href="vendor/fontes/fontes.css">');
     }
   })();
 </script>
@@ -269,7 +267,7 @@
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
 <script defer src="dados.js?v=8"></script>
 <script defer src="comum.js?v=7"></script>
-<script defer src="site.js?v=19"></script>
+<script defer src="site.js?v=20"></script>
 <script defer src="temas.js?v=7"></script>
 <script defer src="robo.js?v=6"></script>
 </body>
