@@ -26,7 +26,8 @@
         if (!ja) novos.push(JSON.parse(JSON.stringify(c)));
         else if (ja.preco !== c.preco) { if (c.preco < ja.preco) ja.precoAntigo = ja.preco; ja.preco = c.preco; }
       }
-      return novos.concat(lista);
+      const fora = new Set((window.NK_CATALOGO_FORA || []).filter(f => Number(f.em) > em).map(f => f.id));
+      return novos.concat(lista).filter(i => !fora.has(i.id) || !NK.ativo(i));
     },
     salvarImoveis(lista, em) {
       localStorage.setItem(CHAVE, JSON.stringify(lista));
