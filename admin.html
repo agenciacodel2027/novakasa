@@ -7,7 +7,7 @@
 <link href="vendor/fontes/fontes.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=8">
 <style>
   .campo-mapa { display: grid; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--suave); }
   #mapa-form { height: 260px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--linha); z-index: 0; }
@@ -210,6 +210,8 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
 .bloco-reels [hidden]{display:none!important}
 .botao:disabled{opacity:.45;cursor:not-allowed}
 </style>
+<script>document.write('<script src="acesso.js?t=' + Date.now() + '"><\/script>');</script>
+<script src="porta.js?v=1"></script>
 </head>
 <body>
 <div class="painel">
@@ -386,8 +388,10 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
           <label>Dia do vencimento<input name="dia" type="number" min="1" max="31" value="10" required></label>
           <label class="largo">Inquilino<input name="inquilino" required></label>
           <label class="largo">WhatsApp do inquilino<input name="telInq" inputmode="tel"></label>
+          <label>CPF do inquilino<input name="cpfInq" inputmode="numeric" placeholder="para boleto e PIX automático"></label>
           <label class="largo">Proprietário<input name="dono"></label>
           <label class="largo">WhatsApp do proprietário<input name="telDono" inputmode="tel"></label>
+          <label class="largo">Chave PIX do proprietário<input name="pixDono" placeholder="para o repasse automático"></label>
           <label>Início<input name="inicio" type="date" required></label>
           <label>Fim<input name="fim" type="date"></label>
           <label>Taxa de administração (%)<input name="taxa" type="number" min="0" step="0.5" value="10"></label>
@@ -405,8 +409,15 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
           <label>Nome de quem recebe<input id="pix-nome" placeholder="NOVAKASA"></label>
           <label style="align-self:end"><button class="botao botao-claro" type="button" id="pix-salvar">Guardar chave PIX</button></label>
         </div>
-        <h3 style="margin-top:0">🏦 Boleto bancário <span class="selo-bonus">em breve</span></h3>
-        <p class="sub" style="margin:0 0 22px">Espaço reservado para o boleto ligado ao banco da imobiliária. Quando o banco for escolhido (Asaas, Inter, Sicoob, Banco do Brasil, Caixa...), o boleto passa a sair daqui com o valor do aluguel, e o pagamento cai como "pago" sozinho. Até lá, use o PIX acima.</p>
+        <h3 style="margin-top:0">🏦 Cobrança automática: PIX, boleto e cartão <span class="selo-bonus">bônus</span></h3>
+        <p class="sub" style="margin:0 0 12px">O inquilino recebe um link e paga como preferir. Quando o dinheiro cai, o aluguel vira <b>pago</b> sozinho, sem conferir extrato. Com o repasse automático ligado, a parte do proprietário vai para a chave PIX dele na mesma hora. O dinheiro fica numa conta regulada pelo Banco Central (Asaas), em nome da imobiliária.</p>
+        <div class="campos" style="margin-bottom:10px">
+          <label class="largo">Endereço da central<input id="cob-url" placeholder="https://....supabase.co/functions/v1/cobranca"></label>
+          <label>Código do escritório<input id="cob-esc" placeholder="novakasa"></label>
+          <label>Chave do escritório<input id="cob-chave" type="password" autocomplete="off"></label>
+          <label style="align-self:end"><button class="botao botao-claro" type="button" id="cob-ligar">Ligar cobrança</button></label>
+        </div>
+        <p class="sub" id="cob-status" style="margin:0 0 22px">Desligada. A agência passa o endereço, o código e a chave quando abrir a conta da imobiliária.</p>
         <h3 style="margin-top:0">📊 Relatórios de aluguel <span class="selo-bonus">bônus</span></h3>
         <p class="sub" style="margin:0 0 12px">Escolha o mês. Com "Todos", sai o relatório da imobiliária; escolhendo um proprietário, sai o extrato dele para mandar no WhatsApp. Imprima ou salve em PDF.</p>
         <div class="campos">
@@ -598,10 +609,11 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
 </div>
 
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
-<script src="dados.js?v=6"></script>
-<script src="comum.js?v=7"></script>
+<script>document.write('<script src="catalogo-whatsapp.js?t=' + Date.now() + '"><\/script>');</script>
+<script src="dados.js?v=7"></script>
+<script src="comum.js?v=8"></script>
 <script src="admin.js?v=10"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="gestao.js?v=11"></script>
+<script src="gestao.js?v=12"></script>
 </body>
 </html>

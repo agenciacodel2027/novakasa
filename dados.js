@@ -21,7 +21,7 @@ window.NK_CONFIG = {
   premio: "Mérito Empresarial 2026 · Excelência em Imobiliária",  // post do Instagram de 30/09/2026
   fotoEquipe: true,                    // fotos/dayana-recorte.webp e fotos/equipe-topo.webp, do Instagram deles
   creci: "",                           // PENDENTE: CRECI da imobiliária
-  amostra: true,                       // mostra a faixa "site de demonstração"
+  amostra: false,                      // true = preenche o painel com clientes de exemplo
   // Centro do mapa (Coromandel-MG) e posição aproximada dos bairros de EXEMPLO.
   // No painel, cada imóvel pode ser marcado no ponto exato com um toque no mapa.
   mapaCentro: [-18.4733, -47.2003],

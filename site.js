@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const todos = NK.lerImoveis();
   let imoveis = todos.filter(NK.ativo);
-  const fechados = todos.filter(i => !NK.ativo(i)).sort((a, b) => String(b.fechadoEm || "").localeCompare(String(a.fechadoEm || "")));
+  const fechados = todos.filter(i => !NK.ativo(i) && !i.exemplo).sort((a, b) => String(b.fechadoEm || "").localeCompare(String(a.fechadoEm || "")));
   let filtro = { finalidade: "", tipo: "", bairro: "", max: 0 };
   let extra = { quartos: 0, ordem: "", codigo: "" };
   const DIA = 864e5;
@@ -13,7 +13,6 @@
   // Contatos e marca
   $("#logo-topo").innerHTML = NK.logo(80);
   $("#logo-rodape").innerHTML = NK.logo(80);
-  if (C.amostra) $("#faixa-amostra").hidden = false;
   $("#whats-topo").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site.");
   if ($("#whats-abertura")) $("#whats-abertura").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com um corretor.");
   $("#whats-quem").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com a equipe.");
@@ -324,7 +323,7 @@
   // Negócios fechados: prova social com carimbo
   function desenharFechados() {
     if (!fechados.length) { $("#fechados").hidden = true; return; }
-    $("#fechados").hidden = false;
+    $("#fechados").hidden = false; $("#menu-fechados").hidden = false;
     const vend = fechados.filter(i => i.status !== "alugado").length, alug = fechados.length - vend;
     $("#placar-fechados").innerHTML =
       (vend ? `<div><b data-conta="${vend}">0</b><span>${vend === 1 ? "vendido" : "vendidos"}</span></div>` : "") +

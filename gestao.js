@@ -308,6 +308,7 @@
   fk.addEventListener("submit", e => {
     e.preventDefault();
     const d = { imovel: fk.imovel.value, valor: num(fk.valor.value), dia: Number(fk.dia.value), inquilino: fk.inquilino.value.trim(), telInq: fk.telInq.value.trim(), dono: fk.dono.value.trim(), telDono: fk.telDono.value.trim(),
+      cpfInq: fk.cpfInq.value.trim(), pixDono: fk.pixDono.value.trim(),
       inicio: fk.inicio.value, fim: fk.fim.value, taxa: Number(fk.taxa.value || 0), indice: fk.indice.value, garantia: fk.garantia.value };
     if (editK) Object.assign(editK, d); else G.contratos.unshift(Object.assign({ id: novoId("k"), pagos: [], repassados: [] }, d));
     gravar(); fk.hidden = true; editK = null; alugueis();
@@ -334,14 +335,14 @@
       return `<tr>
         <td><b>${esc(im ? im.titulo : "Imóvel")}</b><br><small style="color:var(--suave)">${esc(k.inquilino)}${k.dono ? " · dono: " + esc(k.dono) : ""} · ${esc(k.garantia || "")}</small></td>
         <td>${dinheiro(k.valor)}<br><small style="color:var(--suave)">imobiliária ${dinheiro(k.valor * k.taxa / 100)} (${k.taxa}%)</small></td>
-        <td>${etq}</td>
+        <td>${etq}${etiquetaCob(k)}</td>
         <td>${dinheiro(repasse)}<br>${repassado ? '<span class="etiqueta verde">repassado</span>' : '<small style="color:var(--suave)">a repassar</small>'}</td>
         <td><small>${dataBR(k.inicio)} → ${k.fim ? `<span class="etiqueta ${terminando ? "laranja" : ""}">${dataBR(k.fim)}</span>` : "sem fim"}<br>reajuste: ${esc(k.indice)} em ${k.inicio ? new Date(k.inicio + "T12:00").toLocaleDateString("pt-BR", { month: "long" }) : "—"}</small></td>
         <td><div class="acoes">
           <button data-pago="${k.id}">${s.tipo === "pago" ? "Desfazer pago" : "Recebi"}</button>
           ${k.telInq && s.tipo !== "pago" ? `<a target="_blank" rel="noopener" href="${wa(k.telInq, s.tipo === "atrasado" ? msgCobranca(k) : msgLembrete(k))}"><button>${s.tipo === "atrasado" ? "Cobrar" : "Lembrar"}</button></a>` : ""}
           <button data-repasse="${k.id}">${repassado ? "Desfazer repasse" : "Repassei"}</button>
-          ${s.tipo !== "pago" ? `<button data-pix="${k.id}">💠 PIX</button>` : ""}${s.tipo === "pago" ? `<button data-recibo="${k.id}">🧾 Recibo</button>` : ""}${repassado ? `<button data-recrep="${k.id}">🧾 Recibo do dono</button>` : ""}
+          ${s.tipo !== "pago" && cobLigada() ? `<button data-cob="${k.id}">🔗 Cobrança</button>` : ""}${s.tipo !== "pago" ? `<button data-pix="${k.id}">💠 PIX</button>` : ""}${s.tipo === "pago" ? `<button data-recibo="${k.id}">🧾 Recibo</button>` : ""}${repassado ? `<button data-recrep="${k.id}">🧾 Recibo do dono</button>` : ""}
           <button data-edk="${k.id}">Editar</button><button data-apk="${k.id}" class="perigo">Apagar</button></div></td></tr>`;
     }).join("") : `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--suave)">Nenhum contrato. Toque em "Novo contrato" quando alugar um imóvel.</td></tr>`;
   }
@@ -356,9 +357,10 @@
     }
     if (b.dataset.edk) {
       const k = editK = G.contratos.find(x => x.id === b.dataset.edk); opcoesImoveis(fk.imovel); fk.hidden = false;
-      ["imovel", "dia", "inquilino", "telInq", "dono", "telDono", "inicio", "fim", "taxa", "indice", "garantia"].forEach(n => fk[n].value = k[n] ?? "");
+      ["imovel", "dia", "inquilino", "telInq", "cpfInq", "dono", "telDono", "pixDono", "inicio", "fim", "taxa", "indice", "garantia"].forEach(n => fk[n].value = k[n] ?? "");
       fk.valor.value = k.valor.toLocaleString("pt-BR"); window.scrollTo(0, 0);
     }
+    if (b.dataset.cob) cobrarAuto(G.contratos.find(x => x.id === b.dataset.cob), b);
     if (b.dataset.pix) cobrarPix(G.contratos.find(x => x.id === b.dataset.pix));
     if (b.dataset.recibo) recibo(G.contratos.find(x => x.id === b.dataset.recibo), "inquilino");
     if (b.dataset.recrep) recibo(G.contratos.find(x => x.id === b.dataset.recrep), "dono");
@@ -743,6 +745,91 @@
       <p style="font-size:9pt;word-break:break-all;background:#f5f5fa;padding:3mm;border-radius:2mm"><b>PIX copia e cola:</b><br>${codigo}</p>
       <p class="nao-imp">${k.telInq ? `<a href="${wa(k.telInq, msg)}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font:600 14px Arial">Mandar no WhatsApp do inquilino</a>` : "Sem WhatsApp do inquilino no contrato."}</p><style>@media print{.nao-imp{display:none}}</style>`);
   }
+
+  // ---------- Cobrança automática (Central de Cobranças da agência + Asaas) ----------
+  // O painel pede a cobrança à central; a central cria no Asaas (PIX, boleto e cartão num link só)
+  // e avisa quando o dinheiro cai. Aqui o aluguel vira "pago" e o repasse "feito" sozinhos.
+  const COB = "novakasa_cobranca";
+  const cobConf = () => { try { return JSON.parse(localStorage.getItem(COB) || "null"); } catch (e) { return null; } };
+  const cobLigada = () => { const c = cobConf(); return !!(c && c.url && c.esc && c.chave); };
+  async function central(rota, corpo) {
+    const c = cobConf();
+    const r = await fetch(c.url.replace(/\/+$/, "") + "/" + rota, { method: "POST", headers: { "Content-Type": "application/json", "x-escritorio": c.esc, "x-chave": c.chave }, body: JSON.stringify(corpo || {}) });
+    const j = await r.json().catch(() => ({ ok: false, erro: "a central respondeu " + r.status }));
+    if (!j.ok) throw new Error(j.erro || "a central recusou");
+    return j;
+  }
+  function cobStatus(t) { $("#cob-status").textContent = t; }
+  (function prepararCob() {
+    const c = cobConf();
+    if (c) { $("#cob-url").value = c.url || ""; $("#cob-esc").value = c.esc || ""; $("#cob-chave").value = c.chave || ""; }
+    $("#cob-ligar").onclick = async () => {
+      const url = $("#cob-url").value.trim(), esc_ = $("#cob-esc").value.trim().toLowerCase(), chave = $("#cob-chave").value.trim();
+      if (!url && !esc_ && !chave) { localStorage.removeItem(COB); cobStatus("Desligada."); alugueis(); return; }
+      if (!/^https:\/\//.test(url) || !esc_ || !chave) return P.avisar("Preencha o endereço (https://...), o código e a chave.");
+      localStorage.setItem(COB, JSON.stringify({ url, esc: esc_, chave })); cobStatus("Conferindo...");
+      try { const j = await central("situacao", { meses: [mesAtual()] }); cobStatus("✔ Ligada: " + j.nome + (j.repasse_auto ? " · repasse automático ao proprietário ligado." : " · repasse ao proprietário feito por vocês.")); P.avisar("Cobrança automática ligada. ✔"); sincronizarCob(); alugueis(); }
+      catch (e) { localStorage.removeItem(COB); cobStatus("Não ligou: " + e.message); }
+    };
+    if (cobLigada()) cobStatus("✔ Ligada. Em cada contrato aparece o botão \"Cobrança\".");
+  })();
+  function etiquetaCob(k) {
+    const c = (k.cobrancas || {})[mesAtual()]; if (!c) return "";
+    if (c.repasse_status === "falhou") return '<br><span class="etiqueta vermelho" title="' + esc(c.repasse_erro || "") + '">repasse não saiu</span>';
+    if (c.repasse_status === "feito") return '<br><span class="etiqueta verde">repasse automático feito</span>';
+    if (c.pago_em) return "";
+    return '<br><span class="etiqueta">' + (c.status === "OVERDUE" ? "cobrança vencida" : "cobrança enviada") + "</span>";
+  }
+  function proximoVencimento(k) {
+    const mes = mesAtual(), [a, m] = mes.split("-").map(Number), ultimo = new Date(a, m, 0).getDate();
+    const v = mes + "-" + String(Math.min(k.dia, ultimo)).padStart(2, "0");
+    return v < hojeISO() ? hojeISO() : v; // vencido: a cobrança nova vence hoje (multa e juros por conta do contrato)
+  }
+  async function cobrarAuto(k, botao) {
+    if (!k) return;
+    if (String(k.cpfInq || "").replace(/\D/g, "").length < 11) { P.avisar("Coloque o CPF do inquilino no contrato (Editar): o boleto e o PIX pedem."); return; }
+    const mes = mesAtual();
+    if (botao) { botao.disabled = true; botao.textContent = "Gerando..."; }
+    try {
+      const im = imovel(k.imovel), repasse = Math.round(k.valor * (1 - k.taxa / 100) * 100) / 100;
+      const j = await central("cobrar", {
+        contrato: k.id, mes, valor: k.valor, vencimento: proximoVencimento(k),
+        descricao: "Aluguel " + mes.split("-").reverse().join("/") + " · " + (im ? im.titulo : "imóvel"),
+        inquilino: { nome: k.inquilino, cpf: k.cpfInq, tel: k.telInq },
+        repasse: k.pixDono ? { valor: repasse, pix: k.pixDono } : null
+      });
+      k.cobrancas = k.cobrancas || {}; k.cobrancas[mes] = j.cobranca; gravar(); alugueis();
+      mostrarCobranca(k, j.cobranca);
+    } catch (e) { P.avisar("Não gerou a cobrança: " + e.message); }
+    finally { if (botao) { botao.disabled = false; botao.textContent = "🔗 Cobrança"; } }
+  }
+  function mostrarCobranca(k, c) {
+    const nomeMes = new Date(c.mes + "-15").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    const msg = `Olá, ${k.inquilino.split(" ")[0]}! Aqui é da Nova Kasa. Segue a cobrança do aluguel de ${nomeMes}: ${reais(c.valor)}.\n\nPague por PIX, boleto ou cartão neste link:\n${c.link}\n\nO pagamento é confirmado sozinho, não precisa mandar comprovante. Obrigada!`;
+    imprimir("Cobrança " + k.inquilino, `<div class="topo">${NK.logo(48)}<div style="text-align:right"><b style="font-size:15pt;color:#2E3192">Cobrança do aluguel</b><br>${nomeMes}</div></div>
+      <div style="display:flex;gap:8mm;align-items:center;flex-wrap:wrap">${c.pix_qr ? `<img src="data:image/png;base64,${c.pix_qr}" style="width:48mm;height:48mm" alt="QR Code do PIX">` : ""}<div style="flex:1;min-width:70mm;font-size:11pt"><p><b>${esc(k.inquilino)}</b></p>
+      <p style="font-size:20pt;font-weight:800;color:#2E3192;margin:2mm 0">${reais(c.valor)}</p><p>Pague por PIX, boleto ou cartão: <a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link)}</a>${c.boleto ? `<br>Boleto: <a href="${esc(c.boleto)}" target="_blank" rel="noopener">abrir o boleto</a>` : ""}</p></div></div>
+      ${c.pix_copia ? `<p style="font-size:9pt;word-break:break-all;background:#f5f5fa;padding:3mm;border-radius:2mm"><b>PIX copia e cola:</b><br>${esc(c.pix_copia)}</p>` : ""}
+      <p class="nao-imp">${k.telInq ? `<a href="${wa(k.telInq, msg)}" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font:600 14px Arial">Mandar no WhatsApp do inquilino</a>` : "Sem WhatsApp do inquilino no contrato."}</p><style>@media print{.nao-imp{display:none}}</style>`);
+  }
+  // Busca na central o que já foi pago e repassado (mês atual e o anterior) e dá baixa sozinho.
+  async function sincronizarCob() {
+    if (!cobLigada()) return;
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
+    try {
+      const j = await central("situacao", { meses: [mesAtual(), d.toISOString().slice(0, 7)] });
+      let mudou = false;
+      j.cobrancas.forEach(c => {
+        const k = G.contratos.find(x => x.id === c.contrato); if (!k) return;
+        k.cobrancas = k.cobrancas || {};
+        if (JSON.stringify(k.cobrancas[c.mes]) !== JSON.stringify(c)) { k.cobrancas[c.mes] = c; mudou = true; }
+        if (c.pago_em && !(k.pagos || []).includes(c.mes)) { k.pagos = [...(k.pagos || []), c.mes]; mudou = true; P.avisar("💰 " + k.inquilino + " pagou o aluguel (" + reais(c.valor_pago || c.valor) + ")."); }
+        if (c.repasse_status === "feito" && !(k.repassados || []).includes(c.mes)) { k.repassados = [...(k.repassados || []), c.mes]; mudou = true; }
+      });
+      if (mudou) { gravar(); alugueis(); }
+    } catch (e) { cobStatus("Não conferiu os pagamentos agora: " + e.message); }
+  }
+  setTimeout(sincronizarCob, 2500); setInterval(sincronizarCob, 5 * 60 * 1000);
 
   // ---------- Backup: nuvem (todo dia, trancado) + pendrive/HD (robô do Windows) ----------
   const BK = "privado/backups/";
