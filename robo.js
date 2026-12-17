@@ -37,7 +37,8 @@
       if (op.whats) {
         const a = document.createElement("a");
         a.className = "whats"; a.target = "_blank"; a.rel = "noopener";
-        a.href = NK.linkWhats(op.whats); a.textContent = op.t;
+        const n = String(op.fone || "").replace(/\D/g, "");
+        a.href = n.length >= 10 ? "https://wa.me/" + (n.length <= 11 ? "55" + n : n) + "?text=" + encodeURIComponent(op.whats) : NK.linkWhats(op.whats); a.textContent = op.t;
         box.appendChild(a);
       } else {
         const b = document.createElement("button");
@@ -167,8 +168,9 @@
   }
   function corretor() {
     etapa = "fim";
-    bot("Claro! Toque no botão e fale direto com a equipe no WhatsApp " + NK.config.whatsappTexto + ".", [
-      { t: "Abrir o WhatsApp", whats: "Olá, Nova Kasa! Vim pelo site e quero falar com um corretor." },
+    const fone = NK.config.whatsappFinanciamento || NK.config.whatsappTexto;
+    bot("Claro! Toque no botão e fale direto com o corretor no WhatsApp " + fone + ".", [
+      { t: "Abrir o WhatsApp", whats: "Olá, Nova Kasa! Vim pelo site e quero falar com um corretor.", fone: NK.config.whatsappFinanciamento },
       { t: "Voltar ao início", f: () => menu() }
     ]);
   }

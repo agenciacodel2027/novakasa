@@ -14,7 +14,9 @@
   $("#logo-topo").innerHTML = NK.logo(80);
   $("#logo-rodape").innerHTML = NK.logo(80);
   $("#whats-topo").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site.");
-  if ($("#whats-abertura")) $("#whats-abertura").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com um corretor.");
+  // "Falar com um corretor" vai para o mesmo número do financiamento (pedido em 17/12/2026)
+  const linkCorretor = t => { const n = String(C.whatsappFinanciamento || "").replace(/\D/g, ""); return n.length >= 10 ? "https://wa.me/" + (n.length <= 11 ? "55" + n : n) + "?text=" + encodeURIComponent(t) : NK.linkWhats(t); };
+  if ($("#whats-abertura")) $("#whats-abertura").href = linkCorretor("Olá, Nova Kasa! Vim pelo site e quero falar com um corretor.");
   $("#whats-quem").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site e quero falar com a equipe.");
   $("#whats-anunciar").href = NK.linkWhats("Olá, Nova Kasa! Quero anunciar o meu imóvel.");
   $("#rodape-whats").href = NK.linkWhats("Olá, Nova Kasa! Vim pelo site.");
