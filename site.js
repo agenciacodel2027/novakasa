@@ -151,6 +151,33 @@
   if (C.premio) { $("#selo-premio").hidden = false; $("#selo-premio span").textContent = C.premio; }
   $("#creci").textContent = C.creci ? "CRECI " + C.creci : "";
 
+  // Equipe (cadastrada no painel, aba "Site e equipe"): cartões com telefone e WhatsApp de cada um
+  const soNum = t => String(t || "").replace(/\D/g, "");
+  const comDDI = t => { const n = soNum(t); return n.length <= 11 ? "55" + n : n; };
+  const equipe = (C.equipe || []).filter(p => p.nome && (p.whatsapp || p.telefone));
+  if (equipe.length) {
+    const iniciais = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+    const zap = p => "https://wa.me/" + comDDI(p.whatsapp) + "?text=" + encodeURIComponent("Olá, " + p.nome.split(" ")[0] + "! Vim pelo site da Nova Kasa.");
+    $("#grade-equipe").innerHTML = equipe.map(p => `<div class="pessoa-card">
+        ${p.foto ? `<img src="${NK.esc(p.foto)}" alt="${NK.esc(p.nome)}" loading="lazy">` : `<span class="pessoa-ini">${NK.esc(iniciais(p.nome))}</span>`}
+        <b>${NK.esc(p.nome)}</b>${p.cargo ? `<small>${NK.esc(p.cargo)}</small>` : ""}${p.creci ? `<small>CRECI ${NK.esc(p.creci)}</small>` : ""}
+        ${p.telefone ? `<a class="pessoa-tel" href="tel:+${comDDI(p.telefone)}">📞 ${NK.esc(p.telefone)}</a>` : ""}
+        ${p.whatsapp ? `<a class="botao botao-whats" href="${zap(p)}" target="_blank" rel="noopener">WhatsApp ${NK.esc(p.whatsapp)}</a>` : ""}
+      </div>`).join("");
+    $("#equipe").hidden = false; $("#menu-equipe").hidden = false;
+    $("#rodape-equipe").innerHTML = equipe.map(p => p.whatsapp
+      ? `<a href="${zap(p)}" target="_blank" rel="noopener">${NK.esc(p.nome.split(" ")[0])}: ${NK.esc(p.whatsapp)}</a>`
+      : `<a href="tel:+${comDDI(p.telefone)}">${NK.esc(p.nome.split(" ")[0])}: ${NK.esc(p.telefone)}</a>`).join("");
+  }
+
+  // Textos trocados no painel. Na frase principal, o que vier entre *asteriscos* fica em destaque.
+  const T = C.textos || {};
+  document.querySelectorAll("[data-txt]").forEach(el => {
+    const v = T[el.dataset.txt]; if (v == null || !String(v).trim()) return;
+    if (el.dataset.txt === "abertura-titulo") el.innerHTML = NK.esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    else el.textContent = v;
+  });
+
   // Opções da busca
   const form = $("#busca");
   form.tipo.innerHTML += Object.entries(NK.TIPOS).map(([v, t]) => `<option value="${v}">${t}</option>`).join("");

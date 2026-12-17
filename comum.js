@@ -2,6 +2,11 @@
 (function () {
   const CHAVE = "novakasa_imoveis_v3";
   const C = window.NK_CONFIG;
+  // O que o painel publicou na aba "Site e equipe" (site-publicado.js) vale por cima de dados.js.
+  const S = window.NK_SITE;
+  if (S && S.config) Object.assign(C, S.config);
+  C.equipe = S && Array.isArray(S.equipe) ? S.equipe : (C.equipe || []);
+  C.textos = (S && S.textos) || {};
 
   const NK = {
     config: C,

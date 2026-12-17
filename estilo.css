@@ -673,8 +673,21 @@ html.trancado body>*:not(#porta){display:none!important}
 #porta{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#1B1E5A;z-index:9999}
 #porta form{width:min(380px,100%);background:#fff;border-radius:20px;padding:32px;display:grid;gap:14px;text-align:center}
 #porta h1{margin:0;font-size:1.35rem}#porta p{margin:-8px 0 4px;color:#6B7280}
-#porta input[type=password]{width:100%;padding:13px 14px;border:1.5px solid #D9DCE6;border-radius:12px;font:inherit}
+#porta input[type=password],#porta input[type=text]{width:100%;padding:13px 14px;border:1.5px solid #D9DCE6;border-radius:12px;font:inherit}
 #porta label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.88rem;color:#4B5563}
 #porta .botao{justify-content:center;width:100%;background:#2E3192;color:#fff}
 #porta .porta-logo{display:grid;place-items:center}
 #porta small{color:#B3261E;min-height:1.2em}#porta a{color:#2E3192;font-size:.88rem}
+
+/* Equipe (cadastrada no painel) */
+.equipe-secao { padding: 70px 0 10px; }
+.grade-equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.pessoa-card { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; box-shadow: var(--sombra); }
+.pessoa-card img, .pessoa-card .pessoa-ini { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 3px solid var(--laranja); }
+.pessoa-card .pessoa-ini { display: grid; place-items: center; background: var(--azul); color: #fff; font-weight: 700; font-size: 1.6rem; }
+.pessoa-card b { font-size: 1.05rem; color: var(--azul-escuro); }
+.pessoa-card small { color: var(--suave); font-size: .85rem; }
+.pessoa-card .pessoa-tel { margin-top: 8px; text-decoration: none; color: var(--azul); font-weight: 600; }
+.pessoa-card .botao { margin-top: 10px; font-size: .88rem; }
+#rodape-equipe a { font-size: .88rem; }
+.rodape .final .link-painel { display: inline; margin: 0; color: rgba(255, 255, 255, .85); font-weight: 600; }

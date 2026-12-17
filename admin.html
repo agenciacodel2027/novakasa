@@ -7,7 +7,7 @@
 <link href="vendor/fontes/fontes.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js"></script>
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="estilo.css?v=37">
 <style>
   .campo-mapa { display: grid; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--suave); }
   #mapa-form { height: 260px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--linha); z-index: 0; }
@@ -209,9 +209,30 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
 @media(max-width:900px){.menu-bonus{margin:0 6px;padding:0 0 0 10px;border-top:0;border-left:1px solid #E8EAF0;justify-content:center;flex:none}}
 .bloco-reels [hidden]{display:none!important}
 .botao:disabled{opacity:.45;cursor:not-allowed}
+.eq-pessoa{border:1px solid #E1E4EC;border-radius:12px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:84px 1fr;gap:16px}
+.eq-foto{width:84px;height:84px;border-radius:50%;background:#2E3192;color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.4rem;overflow:hidden;cursor:pointer;position:relative}
+.eq-foto img{width:100%;height:100%;object-fit:cover}
+.eq-foto small{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);font-size:.62rem;font-weight:600;text-align:center;padding:2px 0}
+.eq-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.eq-campos label,.st-txt label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:#5E6478}
+.eq-campos input,.eq-campos select,.st-txt input,.st-txt textarea{border:1px solid #DDE0E8;border-radius:8px;padding:9px 11px;font:inherit;font-size:.9rem;background:#fff}
+.eq-marcas{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;font-size:.9rem}
+.eq-marcas label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.eq-acesso{display:none;margin-top:8px;padding:12px;border-radius:10px;background:#F4F5FB}
+.eq-pessoa.com-acesso .eq-acesso{display:grid}
+.eq-acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.eq-acoes button{background:none;border:1px solid #DDE0E8;border-radius:8px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.eq-acoes .apagar{color:#B3261E;border-color:#F1C4C0}
+.eq-nota{font-size:.78rem;color:#8A90A2;margin:6px 0 0}
+.st-grupo{margin:18px 0 8px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:#F15A22}
+.st-txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.st-txt textarea{min-height:70px;resize:vertical}
+.st-txt .mudou{border-color:#F7941D;background:#FFF8F0}
+.publicar-site{position:sticky;bottom:10px;box-shadow:0 8px 30px rgba(27,36,104,.15)}
+@media(max-width:600px){.eq-pessoa{grid-template-columns:1fr}}
 </style>
 <script>document.write('<script src="acesso.js?t=' + Date.now() + '"><\/script>');</script>
-<script src="porta.js?v=1"></script>
+<script src="porta.js?v=2"></script>
 </head>
 <body>
 <div class="painel">
@@ -222,6 +243,7 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
     <button data-aba="form" class="menu-principal"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar imóvel</button>
     <button data-aba="leads" hidden><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Contatos do site</button>
     <button data-aba="post"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Postagem nas redes</button>
+    <button data-aba="site"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11l1.5 1.5L21 10"/></svg>Site e equipe</button>
     <button data-aba="dados"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Salvar e publicar</button>
     <div class="menu-bonus"><span>★ Bônus</span><small>gestão e financeiro · grátis por 6 meses</small></div>
     <button class="bonus" data-aba="clientes"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Clientes</button>
@@ -561,6 +583,35 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
       </div>
     </section>
 
+    <!-- Site e equipe: contatos, textos, vendedores e quem entra no painel -->
+    <section id="aba-site">
+      <h1>Site e equipe</h1>
+      <p class="sub">Cadastre a equipe, escolha quem aparece no site e quem pode entrar neste painel, e troque contatos e textos. Depois clique em <b>Publicar no site</b>.</p>
+      <div class="bloco">
+        <h3 style="margin-top:0">👥 Equipe</h3>
+        <p class="sub" style="margin:0 0 12px">Corretores, vendedores e atendentes. <b>Aparece no site</b> mostra o cartão com telefone e WhatsApp. <b>Entra no painel</b> dá usuário e senha próprios. O <b>administrador</b> mexe em tudo; a <b>equipe</b> usa o painel mas não vê esta aba.</p>
+        <div id="eq-lista"></div>
+        <div class="linha-botoes"><button class="botao botao-laranja" type="button" id="eq-nova">➕ Nova pessoa</button></div>
+      </div>
+      <div class="bloco">
+        <h3 style="margin-top:0">📞 Contatos da imobiliária</h3>
+        <div class="grade-gh" id="st-contatos"></div>
+      </div>
+      <div class="bloco">
+        <h3 style="margin-top:0">✏️ Textos do site</h3>
+        <p class="sub" style="margin:0 0 12px">Mude o que quiser. Apagar tudo de um campo volta o texto original. Na frase principal, o que ficar entre *asteriscos* sai em laranja.</p>
+        <div id="st-textos"></div>
+      </div>
+      <div class="bloco publicar-site">
+        <p id="st-status" class="sub" style="margin:0 0 12px">As mudanças ficam guardadas neste aparelho até você publicar.</p>
+        <div class="linha-botoes" style="margin:0">
+          <button class="botao botao-laranja" type="button" id="st-publicar">🌐 Publicar no site</button>
+          <a class="botao botao-claro" href="index.html" target="_blank">Ver o site ↗</a>
+          <button class="botao botao-claro" type="button" id="st-descartar">Desfazer o que não publiquei</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Dados -->
     <section id="aba-dados">
       <h1>Salvar e publicar</h1>
@@ -609,10 +660,12 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
 </div>
 
 <script>document.write('<script src="imoveis-publicados.js?t=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="site-publicado.js?t=' + Date.now() + '"><\/script>');</script>
 <script>document.write('<script src="catalogo-whatsapp.js?t=' + Date.now() + '"><\/script>');</script>
 <script src="dados.js?v=10"></script>
-<script src="comum.js?v=9"></script>
+<script src="comum.js?v=10"></script>
 <script src="admin.js?v=10"></script>
+<script src="painel-site.js?v=1"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="gestao.js?v=12"></script>
 </body>
