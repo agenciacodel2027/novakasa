@@ -107,7 +107,7 @@
   select.situacao.st-alugado { background: #FFF3E0; color: #D97A06; border-color: #FFD8A8; }
   select.situacao.st-fechado { background: #E3F4EA; color: #1F8A4C; border-color: #B7E0C6; }
   @media (max-width: 900px) { .painel { grid-template-columns: 1fr; } .lado { position: sticky; top: 0; z-index: 900; height: auto; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding: 10px; scrollbar-width: none; } .lado::-webkit-scrollbar { display: none; } .lado button, .lado a { flex: none; white-space: nowrap; } .lado a { margin: auto 6px; } .lado .marca { display: none; } .campos, .numeros { grid-template-columns: 1fr 1fr; } .post-area { grid-template-columns: 1fr; } .conteudo { padding: 18px; } }
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .bloco { padding: 12px; }
     table thead { display: none; }
     table, tbody { display: block; }
@@ -230,12 +230,80 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
 .st-txt .mudou{border-color:#F7941D;background:#FFF8F0}
 .publicar-site{position:sticky;bottom:10px;box-shadow:0 8px 30px rgba(27,36,104,.15)}
 @media(max-width:600px){.eq-pessoa{grid-template-columns:1fr}}
+/* ===== Celular e tablet: menu que abre de lado, conteúdo na largura toda (17/12/2026) ===== */
+.barra-cel,.fundo-menu{display:none}
+img,canvas,video,iframe{max-width:100%}
+@media (max-width:900px){
+  html,body{overflow-x:hidden}
+  .painel{display:block}
+  .barra-cel{display:flex;position:sticky;top:0;z-index:950;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E8EAF0;padding:8px 12px;min-height:60px}
+  .barra-cel .logo-cel{flex:none;line-height:0}
+  .barra-cel .logo-cel svg{height:38px;width:auto}
+  .barra-cel .aba-atual{flex:1;min-width:0;font-weight:600;color:#1B2468;font-size:.98rem;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra-cel .abrir-menu{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid #DDE0E8;background:#fff;border-radius:12px;color:#1B2468;cursor:pointer;padding:0}
+  .barra-cel .abrir-menu svg{width:24px;height:24px}
+  .lado{position:fixed!important;top:0;left:0;bottom:0;height:100vh!important;height:100dvh!important;width:min(300px,86vw);z-index:1000;display:flex;flex-direction:column!important;flex-wrap:nowrap!important;overflow-y:auto!important;overflow-x:hidden!important;padding:16px 14px 28px!important;gap:2px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 0 40px rgba(15,20,50,.25);border-right:1px solid #E8EAF0!important;border-bottom:0!important}
+  body.menu-aberto{overflow:hidden}
+  body.menu-aberto .lado{transform:none}
+  .lado .marca{display:block!important;padding:0 6px 14px;margin-bottom:8px}
+  .lado .marca .logo{height:52px}
+  .lado button,.lado a{white-space:normal!important;flex:none!important;padding:12px!important;font-size:1rem!important;margin:0!important;text-align:left}
+  .lado button.menu-principal{margin:6px 0 8px!important}
+  .lado .menu-bonus{margin:12px 2px 6px!important;padding:10px 12px!important;border:1px solid #FBD3C2!important;flex-direction:column}
+  .lado .ver-site{margin-top:10px!important}
+  .fundo-menu{position:fixed;inset:0;background:rgba(15,20,50,.45);z-index:999}
+  body.menu-aberto .fundo-menu{display:block}
+  .conteudo{padding:18px 14px 90px!important;max-width:100%!important;min-width:0}
+  .numeros{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .campos{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .post-area,.reels-area{grid-template-columns:1fr!important}
+  .bloco{padding:16px!important}
+}
+@media (max-width:600px){
+  .campos{grid-template-columns:1fr!important}
+  .campos .largo,.campos .todo{grid-column:1/-1}
+  .conteudo h1{font-size:1.35rem}
+  .sub{margin-bottom:18px}
+  input,select,textarea{font-size:16px!important}
+  .sugestao{flex-wrap:wrap}
+  .sugestao button,.sugestao a.botao{width:100%;text-align:center}
+  .linha-botoes>*{flex:1 1 auto}
+  .numeros b{font-size:1.35rem!important}
+  .numeros div{padding:12px 14px!important}
+  .publicar-site{bottom:0}
+}
+@media (max-width:900px){
+  .campos>*,.grade-gh>*,.eq-campos>*,.st-txt>*{min-width:0}
+  .campos input,.campos select,.campos textarea,.grade-gh input,.eq-campos input,.eq-campos select,.st-txt input,.st-txt textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+  select{max-width:100%}
+}
+@media (max-width:900px){
+  /* listas de clientes, contratos, chaves, documentos e contatos viram cartões */
+  #tabela-clientes tr,#tabela-contratos tr,#tabela-chaves tr,#tabela-docs tr,#tabela-leads tr{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:14px 0!important}
+  #tabela-clientes td,#tabela-contratos td,#tabela-chaves td,#tabela-docs td,#tabela-leads td{grid-column:auto!important;grid-row:auto!important;text-align:left!important;width:auto!important;font-weight:inherit;color:inherit;font-size:.9rem}
+  #tabela-clientes td:first-child,#tabela-contratos td:first-child,#tabela-chaves td:first-child,#tabela-docs td:first-child,#tabela-leads td:first-child{font-size:1rem}
+  #tabela-clientes td:empty,#tabela-contratos td:empty,#tabela-chaves td:empty,#tabela-docs td:empty,#tabela-leads td:empty{display:none}
+  .conteudo .acoes{flex-wrap:wrap!important}
+  .conteudo .acoes button{flex:1 1 auto}
+}
+@media (max-width:900px){
+  .campos input[type=checkbox],.campos input[type=radio],.eq-campos input[type=checkbox]{width:auto!important;flex:none}
+}
+@media (max-width:900px){
+  #tabela tr{grid-template-columns:72px minmax(0,1fr) auto!important}
+  #tabela td{min-width:0}
+  #tabela td:nth-child(3),#tabela td:nth-child(4){grid-column:2/4!important;text-align:left!important}
+  #tabela td:nth-child(1){grid-row:span 4!important;align-self:start}
+}
 </style>
 <script>document.write('<script src="acesso.js?t=' + Date.now() + '"><\/script>');</script>
 <script src="porta.js?v=2"></script>
 </head>
 <body>
 <div class="painel">
+  <header class="barra-cel"><span class="logo-cel" id="logo-cel"></span><span class="aba-atual" id="aba-atual">Hoje</span>
+    <span class="abrir-menu" id="abrir-menu" role="button" tabindex="0" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></header>
+  <div class="fundo-menu" id="fundo-menu"></div>
   <aside class="lado">
     <div class="marca" id="marca"></div>
     <button data-aba="hoje" class="ativo"><svg class="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</button>
@@ -668,5 +736,21 @@ nav button.bonus .ic-menu,aside button.bonus .ic-menu{color:#F15A22}
 <script src="painel-site.js?v=2"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="gestao.js?v=12"></script>
+<script>
+// Menu do celular: abre e fecha de lado e mostra o nome da tela atual
+(function(){
+  const corpo=document.body, atual=document.getElementById("aba-atual");
+  const abrir=()=>corpo.classList.add("menu-aberto"), fechar=()=>corpo.classList.remove("menu-aberto");
+  document.getElementById("abrir-menu").addEventListener("click",()=>corpo.classList.contains("menu-aberto")?fechar():abrir());
+  document.getElementById("fundo-menu").addEventListener("click",fechar);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")fechar();});
+  const nome=()=>{const b=document.querySelector(".lado button.ativo"); atual.textContent=b?b.textContent.trim():"";};
+  document.querySelector(".lado").addEventListener("click",e=>{if(e.target.closest("button[data-aba]")){fechar(); setTimeout(()=>{nome(); window.scrollTo(0,0);},0);}});
+  new MutationObserver(nome).observe(document.querySelector(".lado"),{subtree:true,attributes:true,attributeFilter:["class"]});
+  const m=document.getElementById("marca"), l=document.getElementById("logo-cel");
+  const copiar=()=>{if(m&&m.innerHTML&&!l.innerHTML) l.innerHTML=m.innerHTML;}; copiar(); new MutationObserver(copiar).observe(m,{childList:true});
+  nome();
+})();
+</script>
 </body>
 </html>
