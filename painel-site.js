@@ -10,6 +10,7 @@
 
   const CONTATOS = [
     ["whatsappTexto", "WhatsApp principal", "(34) 99960-5131"],
+    ["whatsappFinanciamento", "Telefone do financiamento", "(34) 9178-8556"],
     ["email", "E-mail", "contato@..."],
     ["endereco", "Endereço", "Rua, número · bairro · cidade"],
     ["cidade", "Cidade", "Coromandel-MG"],
@@ -162,7 +163,7 @@
       : `<label>${rot}<input data-c="${k}" value="${esc(st.config[k] || "")}" placeholder="${esc(ph)}"></label>`).join("");
   }
   $("#st-contatos").addEventListener("input", e => { const k = e.target.dataset.c; if (k) { st.config[k] = e.target.value; guardar(); } });
-  $("#st-contatos").addEventListener("change", e => { if (e.target.dataset.c === "whatsappTexto") { e.target.value = st.config.whatsappTexto = fone(e.target.value); guardar(); } });
+  $("#st-contatos").addEventListener("change", e => { const k = e.target.dataset.c; if (k === "whatsappTexto" || k === "whatsappFinanciamento") { e.target.value = st.config[k] = fone(e.target.value); guardar(); } });
 
   // ---------- Textos: o original vem do próprio index.html ----------
   let originais = null;

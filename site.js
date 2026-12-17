@@ -309,6 +309,10 @@
   });
 
   // Simulador de financiamento (tabela Price, valores aproximados)
+  // Financiamento: número próprio (whatsappFinanciamento, trocável no painel); sem ele, o WhatsApp principal.
+  const foneFin = String(C.whatsappFinanciamento || "").trim(), digFin = soNum(foneFin);
+  const linkFin = t => digFin.length >= 10 ? "https://wa.me/" + comDDI(foneFin) + "?text=" + encodeURIComponent(t) : NK.linkWhats(t);
+  if (digFin.length >= 10) { const f = $("#sim-fone"); f.hidden = false; f.href = "tel:+" + comDDI(foneFin); f.textContent = "📞 Financiamento: " + foneFin; }
   function simular() {
     const valor = numero($("#sim-valor").value), entrada = numero($("#sim-entrada").value);
     const anos = Number($("#sim-prazo").value), juros = Number($("#sim-juros").value) / 100 / 12;
@@ -318,7 +322,7 @@
     $("#sim-resultado").innerHTML = fin
       ? `<small>Parcela aproximada</small><b>${R(parcela)}</b><span>${n} parcelas · financiando ${R(fin)}</span><span>Renda sugerida: a partir de ${R(parcela / 0.3)}</span>`
       : `<small>Preencha o valor do imóvel</small>`;
-    $("#sim-whats").href = NK.linkWhats(`Olá, Nova Kasa! Fiz a simulação no site: imóvel de ${R(valor)}, entrada de ${R(entrada)}, ${anos} anos. Parcela aproximada de ${R(parcela)}. Podem me ajudar com o financiamento?`);
+    $("#sim-whats").href = linkFin(`Olá, Nova Kasa! Fiz a simulação no site: imóvel de ${R(valor)}, entrada de ${R(entrada)}, ${anos} anos. Parcela aproximada de ${R(parcela)}. Podem me ajudar com o financiamento?`);
   }
   ["#sim-valor", "#sim-entrada"].forEach(s => $(s).addEventListener("input", e => { const n = numero(e.target.value); e.target.value = n ? n.toLocaleString("pt-BR") : ""; simular(); }));
   ["#sim-prazo", "#sim-juros"].forEach(s => $(s).addEventListener("input", () => { $("#sim-prazo-txt").textContent = $("#sim-prazo").value + " anos"; simular(); }));

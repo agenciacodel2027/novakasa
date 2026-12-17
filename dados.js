@@ -7,6 +7,7 @@ window.NK_CONFIG = {
   nome: "Nova Kasa Imobiliária",
   whatsapp: "5534999605131",          // (34) 99960-5131, do bio.site deles
   whatsappTexto: "(34) 99960-5131",
+  whatsappFinanciamento: "(34) 9178-8556",   // botão "Quero ajuda com o financiamento" (pedido em 16/12/2026)
   email: "imobiliarianokasa@gmail.com",
   instagram: "novakasaimobiliaria",
   threads: "novakasaimobiliaria",
